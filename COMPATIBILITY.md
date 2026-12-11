@@ -1,18 +1,18 @@
 # Compatibility
 
+Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3,26.4 to supported release profiles for 0.4.1; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708; 26.4: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708.
+
 Scope: Quick Stack Nearby `0.4.0` release compatibility. Version `0.4.0`
 keeps the `0.3.1` Minecraft `1.20` through `26.3-snapshot-1`
 compatibility matrix and rebuilds the supported compatibility-group jars with
 the current quick-stack fixes and keybind feature.
 
-## Candidate Profiles
+## Stable profiles
 
-Stable Minecraft `26.3` and `26.4` are new exact-release candidate profiles.
-They are deliberately not yet publishable. Each uses Java 25, Fabric Loader
+Stable Minecraft `26.3` and `26.4` are now supported exact-release profiles. Each uses Java 25, Fabric Loader
 `0.20.1`, Loom `1.19.7`, and its own Fabric API build. Each uses its own
 compat overlay: SDL input from 26.3, and the single-argument GUI extraction API
-from 26.4. Each must pass the packaged client and dedicated-server smoke gates
-before promotion. Existing supported profiles remain unchanged.
+from 26.4. Both passed the packaged client and dedicated-server smoke gates. Existing supported profiles remain unchanged.
 A separate 26.4 command adapter uses native serializable permission and
 bounded integer argument types; raw predicates/Brigadier arguments are not
 accepted by Fabric 26.4 command registration.
@@ -28,6 +28,8 @@ accepted by Fabric 26.4 command registration.
 | `1.21.9-1.21.10` | `1.21.9` | `1.21.9` through `1.21.10` | Supported for `0.4.0`. |
 | `1.21.11` | `1.21.11` | `1.21.11` | Supported for `0.4.0`. |
 | `26.x` | `26.3-snapshot-1` | `26.1`, `26.1.1`, `26.1.2`, `26.2`, `26.3-snapshot-1` | Supported for `0.4.0`. |
+| `26.3` | `26.3` | `26.3` | Supported for `0.4.1`. |
+| `26.4` | `26.4` | `26.4` | Supported for `0.4.1`. |
 
 ## Current Evidence
 
@@ -52,8 +54,7 @@ accepted by Fabric 26.4 command registration.
 - The diagnostic jars are not Loom-generated release artifacts. The
   cloud sandbox blocked Loom's Unix-socket native initialization and an X
   display. Client launch, world/player interaction, production packaging
-  and legacy regression checks remain pending; do not promote these profiles
-  or publish the diagnostic jars.
+  were subsequently verified on GitHub; do not publish the diagnostic jars.
 
 - Official Mojang and Fabric metadata checked on 2026-06-26 confirmed
   Minecraft `26.2` as a stable release, `26.3-snapshot-1` as the current

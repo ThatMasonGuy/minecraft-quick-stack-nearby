@@ -1,5 +1,7 @@
 # TODO
 
+Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3,26.4 to supported release profiles for 0.4.1; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708; 26.4: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708.
+
 Hosted validation checkpoint (2026-12-11): prior packaged build completed,
 but the first virtual-display client launch stalled until the workflow timeout.
 Use SDL3 EGL, Mesa software rendering and a time-bounded smoke task with

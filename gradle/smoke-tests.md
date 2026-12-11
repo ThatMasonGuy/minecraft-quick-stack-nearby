@@ -1,5 +1,7 @@
 # Smoke Tests
 
+Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3,26.4 to supported release profiles for 0.4.1; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708; 26.4: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708.
+
 Quick Stack Nearby has scaffold smoke hooks for both client and dedicated-server
 launches.
 
@@ -46,7 +48,7 @@ once the real implementation is ready.
 
 ## Stable 26.3 and 26.4 candidates
 
-The exact candidates remain non-publishable. Run focused packaged functional
+The exact profiles are supported after passing focused packaged functional
 client and server launch tests for both:
 
 ```bash

@@ -1,5 +1,7 @@
 # Minecraft Version Profiles
 
+Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3,26.4 to supported release profiles for 0.4.1; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708; 26.4: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708.
+
 Build profiles keep one source tree while letting Gradle swap the Minecraft,
 Fabric Loader, Fabric API, Loom, and Java target versions.
 
@@ -8,8 +10,8 @@ Quick Stack Nearby `0.4.0` supports Minecraft `1.20` through
 
 ```properties
 minecraft_version_profile=26.x
-supported_minecraft_version_profiles=1.20-1.20.4,1.20.5-1.20.6,1.21-1.21.5,1.21.6-1.21.8,1.21.9-1.21.10,1.21.11,26.x
-candidate_minecraft_version_profiles=26.3,26.4
+supported_minecraft_version_profiles=1.20-1.20.4,1.20.5-1.20.6,1.21-1.21.5,1.21.6-1.21.8,1.21.9-1.21.10,1.21.11,26.x,26.3,26.4
+candidate_minecraft_version_profiles=
 ```
 
 The active `26.x` profile builds the supported jar used for local 26.x testing.
@@ -26,9 +28,7 @@ in `docs/compatibility-research.md`.
 
 ## Candidate Profiles
 
-Stable `26.3` and `26.4` are exact-release candidates, pending compile and
-packaged functional smoke tests. They are not included in supported release
-metadata. Both stable profiles require Gradle 9.8.0. Their distinct GUI
+Stable `26.3` and `26.4` are exact-release profiles after passing packaged smoke tests, and are included in supported release metadata. Both stable profiles require Gradle 9.8.0. Their distinct GUI
 compatibility overlays account for SDL input (26.3+) and single-argument
 GUI render extraction (26.4). The older supported profiles still require
 regression verification after the wrapper upgrade.
