@@ -7,9 +7,15 @@ the current quick-stack fixes and keybind feature.
 
 ## Candidate Profiles
 
-No active candidate profiles are queued for `0.4.0`; every current
-compatibility-group profile has been promoted after full exact-runtime smoke
-coverage.
+Stable Minecraft `26.3` and `26.4` are new exact-release candidate profiles.
+They are deliberately not yet publishable. Each uses Java 25, Fabric Loader
+`0.20.1`, Loom `1.19.7`, and its own Fabric API build. Each uses its own
+compat overlay: SDL input from 26.3, and the single-argument GUI extraction API
+from 26.4. Each must pass the packaged client and dedicated-server smoke gates
+before promotion. Existing supported profiles remain unchanged.
+A separate 26.4 command adapter uses native serializable permission and
+bounded integer argument types; raw predicates/Brigadier arguments are not
+accepted by Fabric 26.4 command registration.
 
 ## Supported Profiles
 
@@ -24,6 +30,30 @@ coverage.
 | `26.x` | `26.3-snapshot-1` | `26.1`, `26.1.1`, `26.1.2`, `26.2`, `26.3-snapshot-1` | Supported for `0.4.0`. |
 
 ## Current Evidence
+
+- On 2026-12-11 Brisbane, direct Java 25 compilation of all common/client
+  sources plus the exact candidate compat overlays passed on real official
+  Minecraft 26.3 and 26.4 jars, Fabric API, Loader 0.20.1 and declared
+  game libraries.
+- Actual local Fabric dedicated-server diagnostic runs using those compiled
+  classes and expanded production resources both reached the normal world
+  tick smoke gate and exited cleanly. Both reported
+  `QUICKSTACKNEARBY_SERVER_SMOKE_TEST_PASS` and `selfTestItemsMoved=48`;
+  26.4 also reported `permissionProbe=pass` after testing native
+  player permission levels and bounded integer arguments. Before correction,
+  26.4 failed startup on the unsupported predicate and raw integer argument;
+  an exit code of zero alone did not count as a pass.
+- Headless probes use vanilla registry/component initialization and actual
+  ItemStack/Container/FriendlyByteBuf classes. They verify the production
+  engine, protected slots, compound chests, capacity, repeat requests,
+  component matching and payload codec; 26.3 additionally exercises the
+  secondary-click callback. Neither proves client rendering or in-world
+  inventory UI, and 26.4 widget hit testing needs the live client singleton.
+- The diagnostic jars are not Loom-generated release artifacts. The
+  cloud sandbox blocked Loom's Unix-socket native initialization and an X
+  display. Client launch, world/player interaction, production packaging
+  and legacy regression checks remain pending; do not promote these profiles
+  or publish the diagnostic jars.
 
 - Official Mojang and Fabric metadata checked on 2026-06-26 confirmed
   Minecraft `26.2` as a stable release, `26.3-snapshot-1` as the current

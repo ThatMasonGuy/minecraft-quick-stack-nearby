@@ -9,7 +9,7 @@ Quick Stack Nearby `0.4.0` supports Minecraft `1.20` through
 ```properties
 minecraft_version_profile=26.x
 supported_minecraft_version_profiles=1.20-1.20.4,1.20.5-1.20.6,1.21-1.21.5,1.21.6-1.21.8,1.21.9-1.21.10,1.21.11,26.x
-candidate_minecraft_version_profiles=
+candidate_minecraft_version_profiles=26.3,26.4
 ```
 
 The active `26.x` profile builds the supported jar used for local 26.x testing.
@@ -26,7 +26,12 @@ in `docs/compatibility-research.md`.
 
 ## Candidate Profiles
 
-No active candidate profiles are queued for `0.4.0`.
+Stable `26.3` and `26.4` are exact-release candidates, pending compile and
+packaged functional smoke tests. They are not included in supported release
+metadata. Both stable profiles require Gradle 9.8.0. Their distinct GUI
+compatibility overlays account for SDL input (26.3+) and single-argument
+GUI render extraction (26.4). The older supported profiles still require
+regression verification after the wrapper upgrade.
 
 ## Supported Profiles
 

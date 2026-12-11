@@ -2,6 +2,26 @@
 
 ## Current Checkpoint
 
+- Stable Minecraft `26.3` and `26.4` candidate profiles prepared with
+  Fabric Loader 0.20.1, Loom 1.19.7, exact Fabric API builds and Java 25;
+  direct source compilation against verified official game and Fabric
+  dependencies passed for both versions. Added separate SDL/26.4 renderer
+  overlays and upgraded the Gradle wrapper distribution to 9.8.0.
+  Existing support remains unchanged; packaged client and dedicated-server
+  smoke, plus legacy regression checks after the wrapper upgrade, remain
+  required before release.
+- Actual Fabric 26.3 diagnostic server reached the move-engine pass marker
+  and exited cleanly. The 26.4 server isolated two registration breakpoints
+  (arbitrary permission predicates and raw Brigadier integer arguments);
+  adapted to vanilla serializable APIs, and both final sources compile.
+  Both final diagnostic dedicated servers then passed on actual Fabric
+  0.20.1 worlds and exited 0, with selfTestItemsMoved=48. The 26.4 smoke also
+  passed permission and command argument bounds checks. The separate source
+  probe exercises item component isolation and request payload roundtrip.
+  26.3 additionally accepts a real SDL secondary-click event headlessly;
+  26.4 hit testing requires an initialized graphical client. Normal Loom
+  packaging and gameplay/UI interaction remain unverified.
+
 - Project scaffold follows the InventorySort workflow philosophy.
 - `AGENTS.md` is copied word-for-word from
   `D:\Cloud\Development\MinecraftMods\InventorySort\inventory-sort`.

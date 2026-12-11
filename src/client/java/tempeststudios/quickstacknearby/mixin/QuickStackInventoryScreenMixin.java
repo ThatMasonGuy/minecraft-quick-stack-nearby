@@ -1,5 +1,6 @@
 package tempeststudios.quickstacknearby.mixin;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -75,7 +76,7 @@ public abstract class QuickStackInventoryScreenMixin implements RecipeBookAwareB
 
     @Override
     public boolean quickstacknearby$openRulesFromButton(double mouseX, double mouseY, int button) {
-        if (button != 1 || quickStackNearby$button == null || !quickStackNearby$button.isMouseOver(mouseX, mouseY)) {
+        if (button != InputConstants.MOUSE_BUTTON_RIGHT || quickStackNearby$button == null || !quickStackNearby$button.isMouseOver(mouseX, mouseY)) {
             return false;
         }
 

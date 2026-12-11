@@ -186,6 +186,26 @@
                                                                                             "notes":  "Selected smoke passed for the 0.3.1 26.x release jar with release profile 26.1-26.3-snapshot-1; client emitted QUICKSTACKNEARBY_SMOKE_TEST_PASS and dedicated server emitted QUICKSTACKNEARBY_SERVER_SMOKE_TEST_PASS with selfTestItemsMoved=48."
                                                                                   }
                                                                }
-                                         }
+                                         },
+                     "26.3": {
+                         "profile_id": "26.3",
+                         "source_profile": "26.3",
+                         "game_versions": {
+                             "26.3": {
+                                 "status": "pending",
+                                 "notes": "Direct complete source compile and real Fabric diagnostic dedicated-server smoke passed (selfTestItemsMoved=48, quit exit 0). Production Loom and packaged client/full gameplay smoke pending."
+                             }
+                         }
+                     },
+                     "26.4": {
+                         "profile_id": "26.4",
+                         "source_profile": "26.4",
+                         "game_versions": {
+                             "26.4": {
+                                 "status": "pending",
+                                 "notes": "Direct complete source compile and real Fabric diagnostic dedicated-server smoke passed (selfTestItemsMoved=48, permissionProbe=pass, quit exit 0). Production Loom and packaged client/full gameplay smoke pending."
+                             }
+                         }
+                     }
                  }
 }

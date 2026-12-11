@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+- Verified both stable candidates via direct exact-version source and engine
+  probes plus actual local Fabric dedicated-server diagnostic launches.
+  Retained pending candidate status because the standard Loom-released
+  artifacts and graphical client gates remain unverified.
+
+- Adapted the 26.4 range command registration to serializable vanilla
+  permission and bounded integer argument types. Added a server smoke probe
+  for operator permission levels and valid/invalid range bounds.
+
+- Ported candidate client input to SDL, replaced hardcoded secondary-click
+  constants with vanilla InputConstants, and split the 26.4 GUI extraction
+  and button visibility bridge. Updated the Gradle wrapper distribution to
+  9.8.0.
+- Extended the real item transfer self-test with capacity limits, hotbar
+  protection, unmatched items, and repeated-request idempotency.
+- Prepared exact stable Minecraft `26.3` and `26.4` candidate profiles;
+  no new compatibility claim before compile and packaged smoke pass.
+
 - Published `0.4.0` through the guarded GitHub Actions Modrinth workflow on
   release source commit `49dfdcc`, uploaded seven listed Modrinth versions,
   tagged `v0.4.0` on the exact release source commit, created the asset-free
