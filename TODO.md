@@ -1,5 +1,10 @@
 # TODO
 
+Hosted validation checkpoint (2026-12-11): prior packaged build completed,
+but the first virtual-display client launch stalled until the workflow timeout.
+Use SDL3 EGL, Mesa software rendering and a time-bounded smoke task with
+a longer client tick window; verify exact candidates and both clean exits.
+
 ## Current Checkpoint
 
 - Stable Minecraft `26.3` and `26.4` candidate profiles prepared with

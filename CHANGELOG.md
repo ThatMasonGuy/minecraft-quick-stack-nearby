@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Stabilize hosted client smoke launches with SDL3 EGL, Mesa software
+  graphics, a longer live tick window, and bounded task execution.
+
 - Verified both stable candidates via direct exact-version source and engine
   probes plus actual local Fabric dedicated-server diagnostic launches.
   Retained pending candidate status because the standard Loom-released
