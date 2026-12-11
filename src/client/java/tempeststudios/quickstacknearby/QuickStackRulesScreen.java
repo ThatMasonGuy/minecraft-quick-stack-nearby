@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -223,13 +223,13 @@ public class QuickStackRulesScreen extends QuickStackRulesScreenBase {
             int y = gridY + (i / 9) * slotSize;
             button.setBounds(x, y, slotSize - 2, slotSize - 2);
             button.setTargetId(String.valueOf(slots.get(i).inventorySlot()));
-            button.visible = true;
+            button.setButtonVisible(true);
             button.active = true;
         }
     }
 
     private void hide(QuickStackHitboxButton button) {
-        button.visible = false;
+        button.setButtonVisible(false);
         button.active = false;
         button.setTargetId(null);
     }
@@ -417,11 +417,11 @@ public class QuickStackRulesScreen extends QuickStackRulesScreenBase {
     }
 
     private static boolean isControlDown() {
-        return isKeyDown(GLFW.GLFW_KEY_LEFT_CONTROL) || isKeyDown(GLFW.GLFW_KEY_RIGHT_CONTROL);
+        return isKeyDown(InputConstants.KEY_LCONTROL) || isKeyDown(InputConstants.KEY_RCONTROL);
     }
 
     private static boolean isShiftDown() {
-        return isKeyDown(GLFW.GLFW_KEY_LEFT_SHIFT) || isKeyDown(GLFW.GLFW_KEY_RIGHT_SHIFT);
+        return isKeyDown(InputConstants.KEY_LSHIFT) || isKeyDown(InputConstants.KEY_RSHIFT);
     }
 
     private static boolean isKeyDown(int key) {
@@ -429,7 +429,7 @@ public class QuickStackRulesScreen extends QuickStackRulesScreenBase {
         if (client == null) {
             return false;
         }
-        return GLFW.glfwGetKey(WindowCompat.handle(client.getWindow()), key) == GLFW.GLFW_PRESS;
+        return WindowCompat.isKeyDown(client.getWindow(), key);
     }
 
     private void text(GuiGraphics g, String text, int x, int y, int color) {

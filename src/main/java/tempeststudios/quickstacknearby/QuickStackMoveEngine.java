@@ -140,7 +140,8 @@ public final class QuickStackMoveEngine {
                 && dirtChest.getItem(1).getCount() == 12
                 && emptyChest.isEmpty();
 
-        return new SelfTestResult(passed && runSourceRulesSelfTest() && runCompoundContainerSelfTest(), result);
+        return new SelfTestResult(passed && runSourceRulesSelfTest() && runCompoundContainerSelfTest()
+                && runCapacityAndIdempotencySelfTest(), result);
     }
 
     private static boolean runSourceRulesSelfTest() {
@@ -202,6 +203,30 @@ public final class QuickStackMoveEngine {
                 && source.getItem(9).isEmpty()
                 && leftChest.getItem(leftChest.getContainerSize() - 1).getCount() == 64
                 && rightChest.getItem(0).getCount() == 32;
+    }
+
+    private static boolean runCapacityAndIdempotencySelfTest() {
+        SimpleContainer source = new SimpleContainer(36);
+        source.setItem(0, new ItemStack(Items.COBBLESTONE, 5)); // hotbar must stay untouched
+        source.setItem(9, new ItemStack(Items.COBBLESTONE, 12));
+        source.setItem(10, new ItemStack(Items.STICK, 5)); // unmatched type must stay untouched
+        SimpleContainer target = new SimpleContainer(2);
+        target.setItem(0, new ItemStack(Items.COBBLESTONE, 60));
+        target.setItem(1, new ItemStack(Items.DIRT, 64));
+        List<Target> targets = List.of(Target.fromCurrentContents(target));
+
+        Result first = moveMatchingItems(source, 9, 36, targets);
+        Result repeated = moveMatchingItems(source, 9, 36, targets);
+
+        return first.itemsMoved() == 4
+                && first.sourceStacksTouched() == 1
+                && first.targetContainersTouched() == 1
+                && repeated.equals(Result.empty())
+                && source.getItem(0).getCount() == 5
+                && source.getItem(9).getCount() == 8
+                && source.getItem(10).getCount() == 5
+                && target.getItem(0).getCount() == 64
+                && target.getItem(1).getCount() == 64;
     }
 
     private static int insertIntoTarget(ItemStack sourceStack, Container target) {
