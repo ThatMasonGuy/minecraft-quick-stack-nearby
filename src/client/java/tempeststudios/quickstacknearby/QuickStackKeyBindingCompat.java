@@ -60,7 +60,7 @@ final class QuickStackKeyBindingCompat {
             Constructor<KeyMapping> constructor = KeyMapping.class.getConstructor(
                     String.class, InputConstants.Type.class, int.class, String.class);
             return constructor.newInstance(
-                    translationKey, InputConstants.Type.KEYSYM, defaultKeyCode, CATEGORY_TRANSLATION_KEY);
+                    translationKey, WindowCompat.keyboardType(), defaultKeyCode, CATEGORY_TRANSLATION_KEY);
         } catch (ReflectiveOperationException e) {
             IllegalStateException failure = new IllegalStateException("Failed to create keybinding", e);
             if (categoryFailure != null) {
@@ -76,7 +76,7 @@ final class QuickStackKeyBindingCompat {
         Object category = createCategory(categoryClass);
         Constructor<KeyMapping> constructor = KeyMapping.class.getConstructor(
                 String.class, InputConstants.Type.class, int.class, categoryClass);
-        return constructor.newInstance(translationKey, InputConstants.Type.KEYSYM, defaultKeyCode, category);
+        return constructor.newInstance(translationKey, WindowCompat.keyboardType(), defaultKeyCode, category);
     }
 
     private static Class<?> findCategoryClass() throws ReflectiveOperationException {

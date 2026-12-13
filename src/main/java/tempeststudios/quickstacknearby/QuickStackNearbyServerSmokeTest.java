@@ -39,6 +39,7 @@ public final class QuickStackNearbyServerSmokeTest {
             throw new IllegalStateException("Quick stack move self-test failed: " + selfTestResult.result());
         }
 
+        String permissionProbe = CommandRequirementCompat.verifyForSmoke(server);
         complete = true;
         System.out.println(
                 "QUICKSTACKNEARBY_SERVER_SMOKE_TEST_PASS minecraftProfile="
@@ -53,6 +54,8 @@ public final class QuickStackNearbyServerSmokeTest {
                         + System.getProperty("fabric.addMods", "unknown")
                         + " selfTestItemsMoved="
                         + selfTestResult.result().itemsMoved()
+                        + " permissionProbe="
+                        + permissionProbe
         );
         stopServer(server);
     }

@@ -20,20 +20,20 @@ public final class QuickStackCommands {
 
     private static LiteralArgumentBuilder<CommandSourceStack> root(String literal) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal(literal)
-                .requires(QuickStackCommands::requiresOp);
+                .requires(CommandRequirementCompat.opRequired());
 
         root.then(Commands.literal("range")
                 .executes(ctx -> showRange(ctx.getSource()))
                 .then(Commands.argument(
                                 "horizontal",
-                                IntegerArgumentType.integer(
+                                CommandRequirementCompat.boundedInteger(
                                         QuickStackServerConfig.MIN_HORIZONTAL_RADIUS,
                                         QuickStackServerConfig.MAX_HORIZONTAL_RADIUS
                                 )
                         )
                         .then(Commands.argument(
                                         "vertical",
-                                        IntegerArgumentType.integer(
+                                        CommandRequirementCompat.boundedInteger(
                                                 QuickStackServerConfig.MIN_VERTICAL_RADIUS,
                                                 QuickStackServerConfig.MAX_VERTICAL_RADIUS
                                         )
@@ -74,7 +74,4 @@ public final class QuickStackCommands {
         return showRange(source);
     }
 
-    private static boolean requiresOp(CommandSourceStack source) {
-        return ServerPermissionCompat.hasCommandLevel(source, 2);
-    }
 }

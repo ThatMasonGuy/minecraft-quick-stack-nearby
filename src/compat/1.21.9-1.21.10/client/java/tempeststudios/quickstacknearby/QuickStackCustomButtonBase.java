@@ -1,5 +1,6 @@
 package tempeststudios.quickstacknearby;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
@@ -41,6 +42,10 @@ abstract class QuickStackCustomButtonBase extends Button {
 
     protected abstract void paintButton(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick);
 
+    protected final void setButtonVisible(boolean buttonVisible) {
+        this.visible = buttonVisible;
+    }
+
     protected final void setButtonBounds(int x, int y, int width, int height) {
         setX(x);
         setY(y);
@@ -49,7 +54,7 @@ abstract class QuickStackCustomButtonBase extends Button {
     }
 
     private boolean handleSecondaryClick(double mouseX, double mouseY, int button) {
-        if (secondaryOnPress != null && button == 1 && active && visible && isMouseOver(mouseX, mouseY)) {
+        if (secondaryOnPress != null && button == InputConstants.MOUSE_BUTTON_RIGHT && active && visible && isMouseOver(mouseX, mouseY)) {
             secondaryOnPress.onPress(this);
             return true;
         }

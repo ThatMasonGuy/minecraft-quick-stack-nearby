@@ -7,9 +7,11 @@ import net.minecraft.network.chat.Component;
 
 public final class QuickStackNearbySmokeTest {
     private static final String SMOKE_TEST_PROPERTY = "quickstacknearby.smokeTest";
-    private static final int PASS_AFTER_TICKS = 20;
+    private static final int PASS_AFTER_TICKS = 120;
+    private static final long MIN_TICK_WINDOW_NANOS = 8_000_000_000L;
 
     private static int ticks;
+    private static long firstTickNanos;
     private static boolean complete;
     private static boolean screenCompatChecked;
 
@@ -30,6 +32,9 @@ public final class QuickStackNearbySmokeTest {
             return;
         }
 
+        if (ticks == 0) {
+            firstTickNanos = System.nanoTime();
+        }
         ticks++;
         if (!screenCompatChecked && ticks >= 5) {
             SmokeScreen smokeScreen = new SmokeScreen();
@@ -38,7 +43,7 @@ public final class QuickStackNearbySmokeTest {
             screenCompatChecked = true;
             System.out.println("QUICKSTACKNEARBY_SCREEN_COMPAT_PASS");
         }
-        if (ticks < PASS_AFTER_TICKS) {
+        if (ticks < PASS_AFTER_TICKS || System.nanoTime() - firstTickNanos < MIN_TICK_WINDOW_NANOS) {
             return;
         }
 

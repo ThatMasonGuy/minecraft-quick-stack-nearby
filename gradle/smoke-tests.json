@@ -1,4 +1,4 @@
-﻿{
+{
     "schema_version":  1,
     "profiles":  {
                      "1.20-1.20.4":  {
@@ -186,6 +186,8 @@
                                                                                             "notes":  "Selected smoke passed for the 0.3.1 26.x release jar with release profile 26.1-26.3-snapshot-1; client emitted QUICKSTACKNEARBY_SMOKE_TEST_PASS and dedicated server emitted QUICKSTACKNEARBY_SERVER_SMOKE_TEST_PASS with selfTestItemsMoved=48."
                                                                                   }
                                                                }
-                                         }
+                                         },
+                     "26.3": {"profile_id": "26.3", "source_profile": "26.3", "game_versions": {"26.3": {"status": "pass", "tested_at": "2026-12-11", "method": "GitHub Actions runtime validation 48721607708", "notes": "Packaged client screen compatibility and dedicated server move self-test passed with 48 items moved; normal 26.3 server startup and shutdown passed."}}},
+                     "26.4": {"profile_id": "26.4", "source_profile": "26.4", "game_versions": {"26.4": {"status": "pass", "tested_at": "2026-12-11", "method": "GitHub Actions runtime validation 48721607708", "notes": "Packaged client screen compatibility and dedicated server move self-test passed with 48 items moved; 26.4 permission probe passed."}}}
                  }
 }
