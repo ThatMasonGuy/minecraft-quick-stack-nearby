@@ -6,6 +6,12 @@ The intended final shape is client and server together for multiplayer, and a
 single client install for offline singleplayer where the integrated server runs
 the server-side logic in the same process.
 
+## Downloads
+
+- **Quick Stack Nearby:** [Modrinth](https://modrinth.com/mod/quick-stack-nearby/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/quick-stack-nearby/files)
+
+Choose the Fabric file for your exact Minecraft Java Edition version. Stable `26.3` and `26.4` are supported.
+
 ## Intent
 
 - Add an unload button to the player inventory UI.
@@ -20,8 +26,8 @@ the server-side logic in the same process.
 
 ## Current State
 
-The `0.4.0` release supports Minecraft `1.20` through `26.3-snapshot-1`
-using seven smoke-tested compatibility-group jars. The survival inventory
+Release builds are available for stable Minecraft `26.3` and `26.4`, as well
+as older versions. The survival inventory
 button sends a server-authoritative request that scans nearby containers and
 moves matching main-inventory stacks into containers that already hold those
 item types. The same quick-stack request can also be triggered from a
