@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Replace redundant version and download footers in Modrinth descriptions with a GitHub issue link for missing versions and feature requests.
+
 - Updated the canonical Modrinth summary and opening copy; compatibility links are preserved.
 
 - Point the Modrinth sync at the shipped plain-type Fabric icon instead of the old root artwork. Existing mod files and gallery are unchanged.
