@@ -6,18 +6,18 @@
 - Project ID: `5Hu4HCfZ`
 - Summary:
 
-Quickly unload matching inventory items into nearby containers.
+Quick stack matching items from your inventory into nearby chests with a button or keybind.
 
 ### Description Markdown
 
 ```markdown
 ![Quick Stack Nearby](modrinth-gallery://QuickStackNearby/01_quick_stack_nearby.png)
 
-Quick Stack Nearby brings Terraria-style quick stacking to Minecraft. The goal
-is simple: press one inventory button and send matching items from your
-inventory into nearby containers that already hold those items.
+Quick Stack Nearby brings Terraria-style quick stacking to Minecraft Java.
+Press the inventory button or the default `B` key to deposit matching items
+into nearby chests and other containers that already hold those items.
 
-## What 0.4.0 Does
+## Features
 
 - Adds a quick-stack button to the player inventory.
 - Adds a `B`-by-default quick-stack keybind that can be held while moving
@@ -46,12 +46,18 @@ clear unavailable message instead of moving items.
 Offline singleplayer works from a client install because the integrated server
 runs the common mod logic in the same process.
 
-Version 0.4.0 supports Minecraft 1.20 through 26.3-snapshot-1, including
-Minecraft 26.2 final. Hotbar, armor, offhand, and carried shulker contents are
-intentionally left alone in this release. More UI improvements are planned as
-the quick-stack button and rules screen continue to mature.
+Hotbar, armor, offhand, and carried shulker contents are intentionally left alone.
 
 Fabric API is required.
+
+## Downloads and compatibility
+
+Fabric builds are available for Minecraft Java 26.3 and 26.4. Pick the file
+that matches your exact Minecraft version and loader. Older builds are listed
+on Modrinth.
+
+- [Modrinth versions](https://modrinth.com/mod/quick-stack-nearby/versions)
+- [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/quick-stack-nearby/files/all)
 ```
 
 ### Project Metadata
