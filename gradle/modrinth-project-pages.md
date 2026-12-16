@@ -61,7 +61,7 @@ Fabric API is required.
 - License ID: `LGPL-3.0-or-later`
 - Source URL: `https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby`
 - Issues URL: `https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/issues`
-- Icon: `quick-stack-nearby.jpg`
+- Icon: `src/main/resources/assets/quick-stack-nearby/icon.jpg`
 
 ## Live Update Record
 
