@@ -8,6 +8,6 @@ Source-controlled Modrinth gallery assets for Quick Stack Nearby.
   `gradle/modrinth-project-pages.md`.
 - `gallery/metadata.json` supplies titles, descriptions, and ordering.
 
-The original full-size source image remains at repo root as
-`quick-stack-nearby.jpg`. The packaged mod icon is a downscaled copy at
-`src/main/resources/assets/quick-stack-nearby/icon.jpg`.
+The project icon is separate from the gallery. The Modrinth sync uses
+`src/main/resources/assets/quick-stack-nearby/icon.jpg`, the same resource
+packaged in the mod. The root `quick-stack-nearby.jpg` is historical.
