@@ -2,7 +2,9 @@
 
 Icon checkpoint (2026-12-16): Point the Modrinth sync at the shipped plain-type Fabric icon instead of the old root artwork. Existing mod files and gallery are unchanged.
 
-Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3,26.4 to supported release profiles for 0.4.1; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708; 26.4: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708.
+Updated the canonical Modrinth summary and opening copy; compatibility links are preserved.
+
+Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3,26.4 to supported release profiles for 0.4.1; scoped publish validation and upload succeeded (run `48728657008`); the release is live on Modrinth and CurseForge. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708; 26.4: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708.
 
 Hosted validation checkpoint (2026-12-11): prior packaged build completed,
 but the first virtual-display client launch stalled until the workflow timeout.
