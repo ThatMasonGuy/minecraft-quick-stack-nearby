@@ -1,6 +1,6 @@
 # Compatibility
 
-Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3,26.4 to supported release profiles for 0.4.1; scoped publish validation and upload remain pending. Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708; 26.4: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708.
+Stable Minecraft 26.3 and 26.4 passed exact packaged client and dedicated-server validation on 2026-12-11. Promoted 26.3,26.4 to supported release profiles for 0.4.1; release files are now available on Modrinth and CurseForge ([downloads](README.md#downloads)). Evidence: 26.3: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708; 26.4: https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48721607708.
 
 Scope: Quick Stack Nearby `0.4.0` release compatibility. Version `0.4.0`
 keeps the `0.3.1` Minecraft `1.20` through `26.3-snapshot-1`
