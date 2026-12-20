@@ -15,11 +15,12 @@ import net.minecraft.world.item.Items;
 import tempeststudios.quickstacknearby.QuickStackIconButton;
 import tempeststudios.quickstacknearby.QuickStackMoveEngine;
 import tempeststudios.quickstacknearby.QuickStackRequestPayload;
+import tempeststudios.quickstacknearby.smoke.MoveChecks;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-// Headless candidate probe for stable 26.3/26.4; use exact game libraries.
+// Run with --init-script scripts/direct-probe.gradle on a stable 26.3 or 26.4 game.
 class QuickStackDirectProbe {
     public static void main(String[] args) {
         SharedConstants.tryDetectVersion();
@@ -28,7 +29,7 @@ class QuickStackDirectProbe {
                 .build(VanillaRegistries.createReloadableLookup(VanillaRegistries.createWorldLookup()))
                 .forEach(components -> components.apply());
 
-        var result = QuickStackMoveEngine.runSelfTest();
+        var result = MoveChecks.runSelfTest();
         if (!result.passed()) {
             throw new AssertionError(result);
         }

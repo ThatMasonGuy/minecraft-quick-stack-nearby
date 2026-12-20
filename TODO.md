@@ -1,5 +1,14 @@
 # TODO
 
+## Release diagnostics · 2026-12-21
+
+The 1.21.1 NeoForge 0.5.0 release jar passed two actual multiplayer
+sessions after one FML configuration error during early display startup.
+Use the release option described in gradle/neoforge-porting.md. The
+optional direct probe now uses the extracted checks. Engine, component
+and codec tests passed on 26.3, 26.4 and 26.4.1, plus the 26.3 SDL click.
+The normal release build is unchanged. Continue inspecting 50649855708.
+
 ## Seven jars per loader · 2026-12-21
 
 Promoted seven groups on each loader after checking the candidate

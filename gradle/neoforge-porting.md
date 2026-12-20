@@ -97,3 +97,20 @@ showed that an extra static entity rendering helper also matched the
 old mixin selector. Select render for 1.x and extractRenderState for
 26.x. The 1.21.11 installed client and server passed in smoke-cp1oor5i
 with SHA-256 ee3b24be41eb70386e5ba86504077a77c8914078bcecabb527bf6a4f5a7d57dc.
+
+## Check the actual release build on 1.21.1
+
+After preparing 1.21.1 as above, choose the enabled range explicitly.
+The disposable server still uses the production jar alone.
+
+```powershell
+.\gradlew.bat -p modules/neoforge build installedTestJar loopbackJar "-Pneo_profile=1.20.5-1.21.8" -Pneo_release=true --no-daemon --console=plain
+python -B modules/neoforge/loopback.py 1.20.5-1.21.8 --release
+```
+
+On 2026-12-21 the first local release attempt ended during FML window
+initialization with a null configuration value before joining. The cause
+was not established. A new disposable directory (connected-70zcargz) gave
+two clean joins, chest checks, saved settings and clean shutdowns with
+the identical release SHA-256
+bf3f4a42fd9723df9dcbe7afe6d100527effeb1b94d8bbd72676a180666dfcb4.

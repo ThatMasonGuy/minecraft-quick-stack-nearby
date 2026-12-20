@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import time
 
-from smoke import MODULE, WORK, PROFILES, client_args, java_for, server_args, sha
+from smoke import MODULE, ROOT, WORK, PROFILES, client_args, java_for, server_args, sha
 
 GAME = "1.21.1"
 PLAYER = "QuickStackTest"
@@ -46,12 +46,20 @@ def stop(process):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=PROFILES)
+    parser.add_argument("profile", choices=[key for key, p in PROFILES.items() if p["anchor"] == GAME])
+    parser.add_argument("--release", action="store_true", help="Exercise the local release jar instead of the candidate")
     parser.add_argument("--eula", type=Path, default=WORK / "eula.txt")
     args = parser.parse_args()
     pin = PROFILES[args.profile]["runtimes"][GAME]
     output = MODULE / "build" / args.profile
-    [jar] = (output / "libs").glob("*-candidate.jar")
+    if args.release:
+        if PROFILES[args.profile].get("release") is not True:
+            parser.error("Select an enabled release range")
+        [jar] = (ROOT / "build/release" / f"neoforge-{args.profile}").glob("*.jar")
+        if not jar.name.startswith(f"quick-stack-nearby-neoforge-mc{args.profile}-") or jar.name.endswith("-candidate.jar"):
+            parser.error("Expected a single Quick Stack Nearby release build")
+    else:
+        [jar] = (output / "libs").glob("*-candidate.jar")
     digest = sha(jar)
     run = Path(tempfile.mkdtemp(prefix="connected-", dir=WORK))
     print(run, digest, flush=True)

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Reconnected the standalone diagnostic to the separate move checks.
+  Added an opt-in Gradle init script for headless diagnostics and a release
+  mode for the connected test. Neither changes the shipped build.
+
 - Prepared 0.5.0 with seven jars per loader through 26.4.1. Consolidated
   1.20.5 through 1.21.8, removed superseded Fabric groups, retained the
   26.x snapshot and added an independent runtime coverage regression test.
