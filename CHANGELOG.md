@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add independent Modrinth and CurseForge checks with guarded updates, gallery resolution and offline request tests. Preserve existing page fields and the gallery workflow.
+
 - Replace redundant version and download footers in Modrinth descriptions with a GitHub issue link for missing versions and feature requests.
 
 - Updated the canonical Modrinth summary and opening copy; compatibility links are preserved.

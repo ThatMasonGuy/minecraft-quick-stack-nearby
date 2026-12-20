@@ -71,6 +71,15 @@ unrelated user changes.
 - Keep commits focused. Do not bundle unrelated split, cleanup, publishing, or version-migration work into one commit.
 - Before editing or committing, check `git status --short` and preserve any user changes that are unrelated to the current task.
 
+## Store descriptions
+
+Keep the two public fields between Summary, Description and Live Update Record
+in [the listing guide](gradle/modrinth-project-pages.md). Preserve the gallery
+selectors. Test with python -B -m unittest discover -s scripts and run the
+two read-only listing commands in the guide. Keep live changes separate from
+publishing. Require explicit approval for writes, including gallery changes.
+The CurseForge short summary is check-only. Review drift and allow for caching.
+
 ## Local vs GitHub Validation
 
 - Use local `buildAllMods` for rapid development.

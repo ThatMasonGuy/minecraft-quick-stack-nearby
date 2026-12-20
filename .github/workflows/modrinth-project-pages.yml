@@ -14,21 +14,40 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read
+
+concurrency:
+  group: quick-stack-nearby-store-pages
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-24.04
     steps:
       - name: checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: validate gallery and listing
+        shell: pwsh
+        run: ./scripts/sync-modrinth-project-pages.ps1 -DryRun
+      - name: Require a fresh manual dispatch from the current main commit for writes
+        if: inputs.dry_run == false
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
       - name: sync project pages
+        if: inputs.dry_run == false
         shell: pwsh
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
         run: |
           $args = @()
-          if ('${{ inputs.dry_run }}' -eq 'true') {
-            $args += '-DryRun'
-          }
           if ('${{ inputs.replace_gallery }}' -eq 'true') {
             $args += '-ReplaceGallery'
           }

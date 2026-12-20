@@ -1,5 +1,14 @@
 # TODO
 
+## Store listing checks · 2026-12-21
+
+Started from origin/main f703725 (0.4.1). The two stores match, including
+the two images and existing Fabric installation text. All 24 offline tests,
+the PowerShell gallery preview, live read checks and simulated main/ref/attempt
+guards passed. No live writes. After merge run the two read-only workflows
+in gradle/modrinth-project-pages.md and record the run links and skipped steps.
+Next prove the Fabric baseline and NeoForge 1.21.1 candidate.
+
 Modrinth listing copy: use the page’s existing compatibility list and Versions tab instead of duplicating them. The description links to GitHub for version requests and feature suggestions.
 
 Icon checkpoint (2026-12-16): Point the Modrinth sync at the shipped plain-type Fabric icon instead of the old root artwork. Existing mod files and gallery are unchanged.

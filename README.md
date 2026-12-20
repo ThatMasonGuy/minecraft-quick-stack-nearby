@@ -62,6 +62,12 @@ in `COMPATIBILITY.md` and `gradle/version-profiles/README.md`.
 The default local test build targets the supported `26.x` profile. Focused
 launcher tests use that 26.x jar against exact runtime `26.1.2`.
 
+## Store descriptions
+
+Use the [listing guide](gradle/modrinth-project-pages.md#sync-the-listings)
+to check both descriptions independently of file publishing. Only use the
+PowerShell gallery workflow when the gallery or project metadata needs attention.
+
 ## Build
 
 ```powershell
