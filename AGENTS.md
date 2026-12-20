@@ -1,161 +1,109 @@
-# AGENTS.md
+# Quick Stack Nearby
 
-## Fresh Agent Start Here
+## Start here
 
-Read these files before making changes:
+Read the following before making changes.
 
-1. `AGENTS.md` for workflow rules and verification expectations.
-2. `TODO.md` for the current checkpoint, confirmed behavior, and active backlog.
-3. `README.md` for the user-facing mod shape and basic build commands.
-4. `COMPATIBILITY.md` for the currently supported Minecraft ranges.
-5. `gradle/version-profiles/README.md` for profile metadata, Java toolchains,
-   compat overlays, and candidate-vs-supported rules.
-6. `gradle/smoke-tests.md` for local spot checks and the full smoke matrix.
-7. `gradle/modrinth-publishing.md` for release notes, secrets, dry runs, and
-   guarded publishing.
-8. `gradle/modrinth-project-pages.md` for Modrinth project summaries and
-   description-page source copy.
-9. `gallery/README.md` for Modrinth gallery assets, banner selectors, and
-   description image selectors.
-10. `docs/README.md` for developer-facing docs that do not belong in the
-    release/publishing playbooks.
-11. `docs/button-slot-api.md` when touching inventory/container button
-    placement, companion-mod button interoperability, or right-side slot
-    reservations.
-12. `gradle/compatibility-release-playbook.md` for the portable compatibility
-   and CI plan that can be adapted to other mods.
+1. This file and `TODO.md` for the current checkpoint, evidence and next work.
+2. `README.md` and `COMPATIBILITY.md` for the player contract and release groups.
+3. `gradle/version-profiles/README.md` and `modules/neoforge/profiles.json`
+   for toolchains, overlays, runtime pins and promotion rules.
+4. `gradle/smoke-tests.md` and `gradle/neoforge-porting.md` for launcher
+   gates, separate probes and connected multiplayer.
+5. `gradle/modrinth-publishing.md` for packaging, gated store plans and recovery.
+6. `gradle/modrinth-project-pages.md` and `gallery/README.md` for listing
+   sources, gallery assets and authorized updates.
+7. `docs/README.md` and `gradle/compatibility-release-playbook.md`.
+8. Read `docs/button-slot-api.md` and `docs/inventory-plus-integration.md`
+   for inventory button placement, interoperability or slot reservations.
 
-After reading the docs, run `git status --short` before editing. Preserve any
-unrelated user changes.
+Check `git remote -v`, fetch origin, compare the current branch and default
+branch and inspect `git status --short`. Work on a focused branch. Preserve
+unrelated changes. Check status before editing and committing. Verify the
+local wrapper and JDKs against GitHub before diagnosing a compatibility issue.
 
-## Project Workflow
+## Work in checkpoints
 
-- Keep the repo in a clean checkpoint-driven state while maintaining the split
-  mods and multi-version release pipeline.
-- After each major change or implementation step:
-  1. Update `TODO.md` with the completed work, current state, and next relevant task.
-  2. Update `CHANGELOG.md` with the repo-facing engineering history.
-  3. Update `gradle/release-notes/<mod_version>.md` when the change is
-     user-facing for the release being prepared. Do not put internal-only CI,
-     shim, refactor, or docs housekeeping into Modrinth release notes.
-  4. Run the appropriate verification command.
-  5. Commit the change before starting the next major step.
-- Verification command ladder:
-  - Docs-only changes: `git diff --check`.
-  - Normal local/push sanity check: `.\gradlew.bat buildAllMods --no-daemon --console=plain`.
-  - Targeted Minecraft profile build:
-    `.\gradlew.bat buildAllMods "-Pminecraft_version_profile=<profile>" --no-daemon --console=plain`.
-  - Rebuild every supported publish profile:
-    `.\gradlew.bat buildAllVersions --no-daemon --console=plain`.
-  - Focused launcher spot check:
-    `.\gradlew.bat smokeTestSelectedClients "-Pinventorysort_smoke_profiles=<profile_id>" "-Pinventorysort_smoke_game_versions=<version>" "-Pinventorysort_smoke_install_sets=<install_set>" --no-daemon --console=plain`.
-  - Full local matrix only when explicitly needed:
-    `.\gradlew.bat ciValidation --no-daemon --console=plain`.
-- Before any Modrinth publish or dry-run publish for a new `mod_version`, add a
-  concise per-release note file at `gradle/release-notes/<mod_version>.md`.
-  This file is the Modrinth changelog for that version. Do not rely on the full
-  `CHANGELOG.md` or the whole `## Unreleased` section for Modrinth uploads.
-- Keep the active `gradle/release-notes/<mod_version>.md` file updated as
-  user-facing changes accumulate for that Modrinth release. Put internal build,
-  shim, CI, docs, and migration details in `CHANGELOG.md` and `TODO.md`
-  instead.
-- Keep Modrinth project-page copy and gallery assets source-controlled. Long
-  descriptions live in `gradle/modrinth-project-pages.md`; uploadable gallery
-  images and metadata live under `gallery/`. Root images in each mod folder are
-  uploaded to that mod's gallery, while `banner/` and `description_images/`
-  contain selector copies only and must not be uploaded as extra images.
-- Use `.\scripts\sync-modrinth-project-pages.ps1 -DryRun` before live
-  Modrinth project-page or gallery updates. Use `-ReplaceGallery` only when the
-  local `gallery/` folders should become the complete live gallery set.
-- If multiple major changes happen in one session, stop between each major boundary to update `TODO.md`, update `CHANGELOG.md`, verify, and commit.
-- Keep commits focused. Do not bundle unrelated split, cleanup, publishing, or version-migration work into one commit.
-- Before editing or committing, check `git status --short` and preserve any user changes that are unrelated to the current task.
+For each major change, update `TODO.md` and `CHANGELOG.md`, run the appropriate
+checks, inspect the staged patch and commit before starting another stage.
+Examples include changing loader boundaries, compatibility, Gradle packaging,
+workflow gates and store tools. Keep separate changes focused.
 
-## Store descriptions
+Before any release rehearsal or publish for a new `mod_version`, write
+`gradle/release-notes/<mod_version>.md`. Update it for player-facing changes
+only. Keep internal CI, adapter, refactor and documentation work in the broad
+changelog and checkpoint log. Preserve old notes.
 
-Keep the two public fields between Summary, Description and Live Update Record
-in [the listing guide](gradle/modrinth-project-pages.md). Preserve the gallery
-selectors. Test with python -B -m unittest discover -s scripts and run the
-two read-only listing commands in the guide. Keep live changes separate from
-publishing. Require explicit approval for writes, including gallery changes.
-The CurseForge short summary is check-only. Review drift and allow for caching.
+## Architecture and compatibility
 
-## Local vs GitHub Validation
+Maintain one mod and one version in the root properties. The matching
+loader jar must work without another Tempest Studios mod. Both sides are
+needed for multiplayer. The client sends rules and the server decides
+which items and containers it may change. Preserve slot reservations,
+permission checks, configuration paths and serialized formats.
 
-- Use local `buildAllMods` for rapid development.
-- The default active profile for local agent test builds is the supported
-  `26.x` release profile. It builds the jar used for 26.x smoke testing; use
-  `-Pminecraft_version_profile=<profile>` only when intentionally checking
-  another compile profile.
-- Use `buildAllVersions` when changing profile metadata, compat overlays,
-  release packaging, or anything that should compile across every supported
-  publish profile.
-- Use `smokeTestSelectedClients` for focused launcher checks around a suspected
-  runtime issue.
-- For the default focused launcher check, build the supported `26.x` release
-  profile and launch exact runtime `26.1.2`:
-  `.\gradlew.bat smokeTestSelected "-Pquickstacknearby_smoke_profiles=26.x" "-Pquickstacknearby_smoke_game_versions=26.1.2" --no-daemon --console=plain`.
-- Prefer the manual GitHub Actions `modrinth publish` workflow for the full
-  supported smoke matrix. It installs Java 17, Java 21, and Java 25, runs under
-  `xvfb`, and avoids locking the local machine for close to an hour.
-- Real Modrinth uploads should go through the guarded GitHub workflow unless
-  the user explicitly asks for a local `publishModrinth`.
-- Do not run a separate `modrinth publish` workflow dry run immediately before
-  a live publish when the user has already approved publishing. The live guarded
-  workflow already runs the same build, metadata, and smoke validation before
-  upload. Use `dry_run=true` only when the user asks for a dry run, when the
-  upload plan needs separate review, or when live publish approval is not yet
-  given.
-- After every successful real Modrinth publish, create an annotated Git tag
-  named `v<mod_version>` on the released source commit and create a GitHub
-  release for that tag. The GitHub release should not attach jar assets;
-  Modrinth is the canonical download surface. Link the public Modrinth projects,
-  the uploaded Modrinth version URLs, the release source commit, and the
-  successful publish workflow run.
+- Share gameplay in `src/main` and UI in `src/client`. Keep Fabric startup
+  in `src/fabric`, Minecraft overlays in `src/compat` and NeoForge startup
+  in `modules/neoforge`. Keep the Loom and ModDevGradle projects independent
+  behind the same wrapper. No test driver belongs in a player jar.
+- Keep the fewest proven jars per loader. Try extending an existing group
+  before splitting. Require compile, packaged metadata, actual gameplay
+  markers and both sides of every claimed game using the same jar.
+- Fabric support lists contain profile filenames without extensions.
+  `profile_id` determines output folders and version suffixes. Keep `26.x`
+  as the default through 26.2 plus 26.3-snapshot-1. Stable 26.3 needs SDL
+  input and 26.4–26.4.1 needs its new GUI and command APIs. Do not revive
+  26.2-pre-3. Use Fabric API's predicate for exact prereleases.
+- NeoForge groups use the profile key locally and the `neoforge-` prefix
+  in workflows. Keep `release` false for candidates. Check the exact loader
+  pin, bytecode, TOML dependencies and the matching report before promotion.
+- Update the coverage regression test, compatibility guide, launcher records
+  and release notes when support changes. Retain evidence of any real gaps.
 
-## Major Change Boundaries
+## Verification
 
-Examples of major boundaries for this project:
+Use `git diff --check` and `git diff --cached --check` for every change.
+For scripts and workflows run `python -B -m unittest discover -s scripts`
+and lint changed Actions YAML. Run the relevant packaged checks below.
 
-- Baseline cleanup or metadata correction.
-- Core extraction.
-- Event bus or namespace-change refactor.
-- Splitting Sort, Search, or Catalogue into separate modules.
-- Gradle build/publish task changes.
-- Modrinth publishing configuration.
-- GitHub release/tag publishing configuration.
-- Minecraft/Fabric/Loom version migration.
+```powershell
+.\gradlew.bat buildAllMods --no-daemon --console=plain
+.\gradlew.bat buildAllMods "-Pminecraft_version_profile=26.4-26.4.1" --no-daemon --console=plain
+.\gradlew.bat buildAllVersions verifySmokeTestMatrix --no-daemon --console=plain
+.\gradlew.bat smokeTestSelected "-Pquickstacknearby_smoke_profiles=26.x" "-Pquickstacknearby_smoke_game_versions=26.1.2" --no-daemon --console=plain
+.\gradlew.bat -p modules/neoforge build installedTestJar "-Pneo_profile=1.20.5-1.21.8" --no-daemon --console=plain
+```
 
-## Current Direction
+Use `buildAllVersions` when profiles, overlays, shared code or packaging
+change. Check affected NeoForge groups separately. See the test guide for
+installed runs, filtered sides and connected checks. Use full local Fabric
+`ciValidation` only when explicitly needed. Prefer the manual GitHub matrix
+under Xvfb with Java 17, 21 and 25. Push and PR CI builds both loaders and
+runs offline tests.
 
-- Keep user installation simple: each public feature mod should be installable on its own.
-- Shared Core code should be packaged so users do not need to download a separate Core mod manually.
-- Keep Sort, Search, and Catalogue as separate public mods while packaging the
-  shared Core internally so users can install any one feature mod by itself.
-- Treat Minecraft version profiles as release compatibility groups, not necessarily
-  one profile per exact patch version. A profile should compile one jar from one
-  anchor Minecraft version, list every Minecraft version that exact jar has passed
-  smoke testing on, and publish only those tested game versions to Modrinth.
-- Prefer as few supported build/release profiles as possible. Broaden an
-  existing compatibility-group profile when one compiled jar can cover multiple
-  exact smoke-tested runtimes; add a new supported profile only when source,
-  dependency, metadata, or runtime validation proves the jar must split.
-- `supported_minecraft_version_profiles` and
-  `candidate_minecraft_version_profiles` list profile file names. Release
-  folders and Modrinth version suffixes use each profile's `profile_id`, which
-  can be broader than the file name.
-- For the Minecraft 26.x lane, keep `26.x.properties` as the single supported
-  release profile unless real API/dependency drift proves a split is necessary.
-  It compiles from the newest checked 26.x anchor, publishes with profile id
-  `26.1-26.3-snapshot-1`, and uses the shared `src/compat/26.x` overlay.
-  `26.1.properties`, `26.1.1.properties`, `26.1.2.properties`,
-  `26.2.properties`, and `26.3-snapshot-1.properties` are exact runtime-only
-  smoke profiles. Do not publish or locally keep `26.2-pre-3` as a current
-  target now that Minecraft `26.2` is final. For prerelease Fabric metadata,
-  follow Fabric API's `minecraft` dependency string for exact runtime profiles
-  and keep `modrinth_game_versions` as the Modrinth label.
-- Keep automated validation ahead of Modrinth publishing: compile/build checks,
-  release jar metadata checks, and launcher smoke tests must pass for every
-  Minecraft version claimed by a compatibility-group profile.
-- Keep `CHANGELOG.md` as the broad repo history. Keep Modrinth-facing release
-  notes focused, version-specific, and user-facing in `gradle/release-notes/`.
+## Releases and listings
+
+Use `modrinth-publish.yml` for both stores. Rehearsals default to
+`dry_run=true`. Live uploads require separate authorization and a fresh
+manual run on current main. The live workflow already validates all jars.
+Avoid a duplicate rehearsal immediately before an approved live run.
+Use the local Modrinth publisher only on explicit request. Never commit,
+print or copy author credentials between projects.
+
+After a successful authorized real Modrinth release, create an annotated
+`v<mod_version>` tag on the released commit and a GitHub release without
+jar attachments. Link both store pages, uploaded versions, source and
+successful run. Check CurseForge approval separately.
+
+Keep jar publishing independent of listings. Check both pages with
+`python -B scripts/sync_modrinth_page.py` and
+`python -B scripts/sync_curseforge_page.py`. Keep public copy in the
+Summary and Description sections. Use `sync-store-pages.yml` for manual
+checks with `apply=false`. Live changes need explicit authorization.
+Read back each store and record evidence in Live Update Record.
+
+Preview gallery and metadata work with
+`.\scripts\sync-modrinth-project-pages.ps1 -DryRun`. Only root gallery files
+are upload candidates. Keep `banner/` and `description_images/` as
+selectors. Reserve `-ReplaceGallery` for a separately authorized full
+replacement.

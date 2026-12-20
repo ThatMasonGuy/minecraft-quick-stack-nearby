@@ -1,6 +1,20 @@
 # TODO
 
-## Release diagnostics · 2026-12-21
+## Operating guides and verification · 2026-12-21
+
+The root instructions and guides now cover a single mod with independent
+Fabric and NeoForge builds. The local 14-jar builds and 54 offline tests
+passed. The hosted build at af6feee passed. Review the manual both-store
+dry run 50649855708, including the release report and every validated
+artifact, before opening the draft. After a separately approved merge
+perform the two listing checks in gradle/modrinth-project-pages.md.
+No listing edits, release uploads, tags or merges have been requested.
+
+## Migration history
+
+The dated entries below record what was known at each step. The newest checkpoint above takes precedence.
+
+### Release diagnostics · 2026-12-21
 
 The 1.21.1 NeoForge 0.5.0 release jar passed two actual multiplayer
 sessions after one FML configuration error during early display startup.
@@ -9,7 +23,7 @@ optional direct probe now uses the extracted checks. Engine, component
 and codec tests passed on 26.3, 26.4 and 26.4.1, plus the 26.3 SDL click.
 The normal release build is unchanged. Continue inspecting 50649855708.
 
-## Seven jars per loader · 2026-12-21
+### Seven jars per loader · 2026-12-21
 
 Promoted seven groups on each loader after checking the candidate
 artifacts and runtime logs. The two new Fabric groups passed in jobs
@@ -19,7 +33,7 @@ two corrected candidates passed locally, including all 22 checks on one
 files. See COMPATIBILITY.md for the matrix. Next rehearse both stores from
 this commit, inspect all 28 plans and retain the run evidence. No uploads.
 
-## Plugin download reliability · 2026-12-21
+### Plugin download reliability · 2026-12-21
 
 GitHub jobs 156280836571 and 156284634450 received Maven Central 429s
 while resolving Gson 2.10.1 for the NeoForge plugin. Use the existing
@@ -28,7 +42,7 @@ and the jar checksum matched Central. The 1.20.2-1.20.4 local build,
 metadata and installedTestJar passed. Recheck on a clean hosted worker
 during the next full dry run.
 
-## CurseForge snapshot exception · 2026-12-21
+### CurseForge snapshot exception · 2026-12-21
 
 Hosted preflight 50648540241 verified that the catalog lacks the
 26.3-snapshot-1 label. Retain the complete tested 26.x group on Fabric
@@ -36,7 +50,7 @@ and Modrinth. Only the CurseForge label list and filename use 26.1-26.2.
 53 offline tests pass, including refusal of missing stable labels. Inspect
 both hosted plans for this group during the full dry run.
 
-## Runtime corrections · 2026-12-21
+### Runtime corrections · 2026-12-21
 
 Candidate run 50647322004 showed a NoSuchMethodError at the server's
 access check on 1.21.2 through 1.21.8. 50647603344 reproduced a client
@@ -48,7 +62,7 @@ matrix before promotion. Release preflight 50648540241 correctly refused
 a missing CurseForge label for 26.3-snapshot-1. Keep that runtime on Fabric
 and Modrinth, and plan the four stable versions on CurseForge.
 
-## Guarded two-store planner · 2026-12-21
+### Guarded two-store planner · 2026-12-21
 
 All 52 offline tests and actionlint passed. The Fabric 26.3 local
 publishModrinthDryRun passed both sides. Revalidating its actual jar,
@@ -58,7 +72,7 @@ probe extraction. Use the manual workflow to verify real catalog labels.
 Complete the candidate evidence review before changing release flags.
 See gradle/modrinth-publishing.md for recovery and authorization rules.
 
-## Isolated probes · 2026-12-21
+### Isolated probes · 2026-12-21
 
 Fabric 1.21.1 passed on both sides using the separate named smoke jar.
 Both launch logs match SHA-512 58d5dd62...8988758. NeoForge 26.3 passed
@@ -70,7 +84,7 @@ reject test classes. Candidate run
 429 on 1.21.11). Keep the promotion gate closed until the affected jobs
 pass. Next wire the separate release planner to the smoke evidence.
 
-## Candidate matrix · 2026-12-21
+### Candidate matrix · 2026-12-21
 
 Keep all seven NeoForge groups and the two new Fabric groups in
 validation only. Test the same 1.21.1 build on 1.20.5 through 1.21.8,
@@ -82,7 +96,7 @@ available memory, so disregard its timeouts. Use the manual candidate
 matrix on separate workers before promoting any group. All 27 offline
 checks and actionlint passed. Next review each job and its logs.
 
-## 1.21.1 prototype · 2026-12-21
+### 1.21.1 prototype · 2026-12-21
 
 Prepared 0.5.0 with shared gameplay, rules, UI, config and a new
 [NeoForge candidate](gradle/neoforge-porting.md). All nine Fabric profiles
@@ -92,7 +106,7 @@ passed after fixing a shared right-click crash. See the guide for hashes
 and log directories. Next test adjacent installed runtimes, including
 legacy networking and the 26.4.1 patch. Keep candidate jars out of uploads.
 
-## Store listing checks · 2026-12-21
+### Store listing checks · 2026-12-21
 
 Started from origin/main f703725 (0.4.1). The two stores match, including
 the two images and existing Fabric installation text. All 24 offline tests,
@@ -114,7 +128,7 @@ but the first virtual-display client launch stalled until the workflow timeout.
 Use SDL3 EGL, Mesa software rendering and a time-bounded smoke task with
 a longer client tick window; verify exact candidates and both clean exits.
 
-## Current Checkpoint
+## Historical Fabric checkpoint
 
 - Stable Minecraft `26.3` and `26.4` candidate profiles prepared with
   Fabric Loader 0.20.1, Loom 1.19.7, exact Fabric API builds and Java 25;
@@ -385,7 +399,7 @@ a longer client tick window; verify exact candidates and both clean exits.
 - `0.3.0` is publishable for the supported profile groups from Minecraft
   `1.20` through `26.x`; no active candidate profiles remain queued.
 
-## Next Implementation Tasks
+## Historical implementation backlog
 
 1. Watch Modrinth review for the draft project moving from requested
    `approved` to publicly approved/listed, then confirm the public project and

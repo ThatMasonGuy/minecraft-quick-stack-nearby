@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Replaced stale split-mod and Fabric-only instructions with the player
+  installation guide, toolchain setup, candidate promotion, launcher and
+  connected checks, operating playbook and release recovery references.
+
 - Reconnected the standalone diagnostic to the separate move checks.
   Added an opt-in Gradle init script for headless diagnostics and a release
   mode for the connected test. Neither changes the shipped build.
