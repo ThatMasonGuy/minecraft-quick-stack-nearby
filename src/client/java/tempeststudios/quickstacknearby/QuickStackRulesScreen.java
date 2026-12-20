@@ -1,7 +1,6 @@
 package tempeststudios.quickstacknearby;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -114,7 +113,7 @@ public class QuickStackRulesScreen extends QuickStackRulesScreenBase {
     }
 
     @Override
-    protected void paintScreen(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+    protected void paintScreen(QuickStackGraphics g, int mouseX, int mouseY, float partialTick) {
         QuickStackUi.scrim(g, this.width, this.height);
         QuickStackUi.window(g, panelX, panelY, panelW, panelH);
 
@@ -128,7 +127,7 @@ public class QuickStackRulesScreen extends QuickStackRulesScreenBase {
         updateHitboxes();
     }
 
-    private void renderSlots(GuiGraphics g, int mouseX, int mouseY) {
+    private void renderSlots(QuickStackGraphics g, int mouseX, int mouseY) {
         List<SlotEntry> slots = targetEntries();
         QuickStackUi.inset(g, gridX - 5, gridY - 5, gridW, gridH);
 
@@ -160,7 +159,7 @@ public class QuickStackRulesScreen extends QuickStackRulesScreenBase {
         }
     }
 
-    private void renderSelectionInfo(GuiGraphics g) {
+    private void renderSelectionInfo(QuickStackGraphics g) {
         QuickStackUi.inset(g, infoX, infoY, infoW, infoH);
         int tx = infoX + 9;
         int ty = infoY + 9;
@@ -432,11 +431,11 @@ public class QuickStackRulesScreen extends QuickStackRulesScreenBase {
         return WindowCompat.isKeyDown(client.getWindow(), key);
     }
 
-    private void text(GuiGraphics g, String text, int x, int y, int color) {
+    private void text(QuickStackGraphics g, String text, int x, int y, int color) {
         g.drawString(this.font, text, x, y, color, false);
     }
 
-    private void wrapText(GuiGraphics g, String text, int x, int y, int maxW, int color, int maxLines) {
+    private void wrapText(QuickStackGraphics g, String text, int x, int y, int maxW, int color, int maxLines) {
         String[] words = text.split(" ");
         StringBuilder line = new StringBuilder();
         int line0 = 0;

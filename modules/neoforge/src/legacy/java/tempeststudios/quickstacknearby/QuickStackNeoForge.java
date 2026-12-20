@@ -1,13 +1,11 @@
 package tempeststudios.quickstacknearby;
 
-import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 @Mod("quickstacknearby")
 public final class QuickStackNeoForge {
@@ -15,16 +13,24 @@ public final class QuickStackNeoForge {
         QuickStackNearby.initialize();
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class,
                 event -> QuickStackCommands.register(event.getDispatcher()));
-        modBus.addListener(RegisterPayloadHandlersEvent.class, event ->
-                event.registrar("1").optional().playToServer(
-                        QuickStackModernPayloadCompat.TYPE, QuickStackModernPayloadCompat.CODEC,
-                        (packet, context) -> {
-                            if (context.player() instanceof ServerPlayer player) {
-                                QuickStackService.handleRequest(player, packet.request());
-                            }
-                        }));
+        if (usesPayloads()) {
+            PayloadNetwork.register(modBus);
+        } else {
+            ChannelNetwork.register();
+        }
         if (FMLEnvironment.dist == Dist.CLIENT) {
             QuickStackNeoClient.register(modBus);
+        }
+    }
+
+    // NeoForge replaced SimpleChannel with registered custom payloads in 20.4.
+    static boolean usesPayloads() {
+        try {
+            Class.forName("net.neoforged.neoforge.network.event.RegisterPayloadHandlerEvent", false,
+                    QuickStackNeoForge.class.getClassLoader());
+            return true;
+        } catch (ClassNotFoundException absent) {
+            return false;
         }
     }
 }

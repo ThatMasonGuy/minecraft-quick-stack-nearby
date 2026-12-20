@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added exact Fabric candidates, seven installed NeoForge candidate ranges,
+  dual legacy networking, a shared graphics adapter outside Minecraft's
+  module and a read-only mixed-loader candidate workflow. No new release
+  profiles enabled yet.
+
 - Share Quick Stack logic between Loom and an independent ModDevGradle 1.21.1 candidate. Add isolated inventory, transfer and reconnect tests. Fix the missing recipe-book target and hold the pressed widget across screen removal.
 
 - Add independent Modrinth and CurseForge checks with guarded updates, gallery resolution and offline request tests. Preserve existing page fields and the gallery workflow.

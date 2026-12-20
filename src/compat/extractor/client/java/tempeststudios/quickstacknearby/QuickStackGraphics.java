@@ -1,11 +1,13 @@
-package net.minecraft.client.gui;
+package tempeststudios.quickstacknearby;
 
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 
-public final class GuiGraphics {
+public final class QuickStackGraphics {
     private final GuiGraphicsExtractor extractor;
 
-    public GuiGraphics(GuiGraphicsExtractor extractor) {
+    public QuickStackGraphics(GuiGraphicsExtractor extractor) {
         this.extractor = extractor;
     }
 

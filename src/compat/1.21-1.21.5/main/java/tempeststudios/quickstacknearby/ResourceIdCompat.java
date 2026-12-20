@@ -7,6 +7,6 @@ final class ResourceIdCompat {
     }
 
     static ResourceLocation quickStackId(String path) {
-        return ResourceLocation.fromNamespaceAndPath(QuickStackNearby.MOD_ID, path);
+        return ResourceLocation.tryBuild(QuickStackNearby.MOD_ID, path);
     }
 }

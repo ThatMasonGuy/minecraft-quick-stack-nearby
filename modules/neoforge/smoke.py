@@ -118,7 +118,7 @@ def launch(game, side, profile, jar, probe, eula, run, digest, probe_digest):
         result = subprocess.run([java_for(game), "-Xmx2G", "-XX:ActiveProcessorCount=4",
                                  "-Dquickstacknearby.installedTest=true", *args],
                                 cwd=folder, stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT,
-                                timeout=180, env=env)
+                                timeout=300, env=env)
     text = log.read_text(errors="replace")
     marker = f"QUICKSTACKNEARBY_NEOFORGE_{side.upper()}_PASS"
     passed = (result.returncode == 0 and marker in text and sha(staged) == digest

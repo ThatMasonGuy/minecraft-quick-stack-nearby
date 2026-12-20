@@ -1,5 +1,17 @@
 # TODO
 
+## Candidate matrix · 2026-12-21
+
+Keep all seven NeoForge groups and the two new Fabric groups in
+validation only. Test the same 1.21.1 build on 1.20.5 through 1.21.8,
+and 26.4 on 26.4.1. NeoForge 1.20.2, 1.20.3 and 1.20.4 passed both
+installed sides locally with the legacy network adapters. The first
+26.4 client exposed a split Minecraft package. The drawing adapter now
+lives under our own namespace. The earlier parallel Windows run exhausted
+available memory, so disregard its timeouts. Use the manual candidate
+matrix on separate workers before promoting any group. All 27 offline
+checks and actionlint passed. Next review each job and its logs.
+
 ## 1.21.1 prototype · 2026-12-21
 
 Prepared 0.5.0 with shared gameplay, rules, UI, config and a new

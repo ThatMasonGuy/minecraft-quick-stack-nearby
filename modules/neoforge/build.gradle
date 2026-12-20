@@ -29,7 +29,7 @@ base.archivesName = "${shared.archives_base_name}-neoforge-mc${neo_profile}"
 layout.buildDirectory = layout.projectDirectory.dir("build/${neo_profile}")
 
 // Compile against the anchor JDK. Keep production bytecode usable on the oldest runtime.
-def anchorJava = anchor.startsWith('26.') ? 25 : 21
+def anchorJava = anchor.startsWith('26.') ? 25 : (anchor in legacyGames ? 17 : 21)
 java.toolchain.languageVersion = JavaLanguageVersion.of(anchorJava)
 configurations.compileClasspath.attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, anchorJava)
 configurations.runtimeClasspath.attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, anchorJava)
@@ -43,10 +43,20 @@ repositories {
     mavenCentral()
 }
 
+if (oldToml) {
+    // The 20.4 dev bundle no longer exposes the earlier SimpleChannel API.
+    // Resolve just that compile-only API, without replacing the 20.4 game or loader.
+    def networkApi = configurations.detachedConfiguration(
+            dependencies.create("net.neoforged:neoforge:${profile.runtimes['1.20.2']}:universal@jar"))
+    compileJava.classpath = sourceSets.main.compileClasspath + files(networkApi)
+}
+
 sourceSets {
     main.java {
+        srcDir(oldToml ? 'src/legacy/java' : 'src/modern/java')
         srcDir "${repo}/src/main/java"
         srcDir "${repo}/src/client/java"
+        srcDir "${repo}/src/compat/${compat.startsWith('26.') ? 'extractor' : 'graphics'}/client/java"
         srcDir "${repo}/src/compat/${compat}/main/java"
         srcDir "${repo}/src/compat/${compat}/client/java"
         // Keep the two Fabric networking adapters out of this build.
@@ -90,7 +100,9 @@ processResources {
     from("${repo}/src/main/resources") {
         include 'quick-stack-nearby*.mixins.json', 'assets/quick-stack-nearby/**'
     }
-    filesMatching('META-INF/neoforge.mods.toml') { expand(modern) }
+    filesMatching('META-INF/neoforge.mods.toml') {
+        if (newToml) expand(modern) else exclude()
+    }
     if (oldToml) {
         // Early NeoForge clients report a loading issue if a mod has no pack metadata.
         from('src/legacy/pack.mcmeta')
@@ -122,7 +134,8 @@ def verifyNeoJar = tasks.register('verifyNeoJar') {
         new java.util.zip.ZipFile(artifact).withCloseable { zip ->
             def entries = zip.entries()*.name
             def packagePath = 'tempeststudios/quickstacknearby/'
-            def configs = ['META-INF/neoforge.mods.toml', 'quick-stack-nearby.mixins.json']
+            def configs = ['quick-stack-nearby.mixins.json']
+            if (newToml) configs.add('META-INF/neoforge.mods.toml')
             if (oldToml) configs.add('META-INF/mods.toml')
             def required = configs + ['assets/quick-stack-nearby/icon.jpg', 'LICENSE', 'LICENSE-GPL-3.0']
             required += ['QuickStackNeoForge', 'QuickStackNearby', 'QuickStackMoveEngine', 'QuickStackService',
@@ -131,7 +144,7 @@ def verifyNeoJar = tasks.register('verifyNeoJar') {
                     .collect { packagePath + it + '.class' }
             if (oldToml) required.add('pack.mcmeta')
             def forbidden = entries.findAll { it == 'fabric.mod.json' || it.contains('/installed/') ||
-                    it.contains('SmokeTest') || it.contains('QuickStackFabric') || it.startsWith('net/fabricmc/') }
+                    it.contains('SmokeTest') || it.contains('QuickStackFabric') || it.startsWith('net/') }
             if (!entries.containsAll(required) || forbidden) {
                 throw new GradleException("Missing ${required - entries}, unexpected ${forbidden}")
             }
@@ -161,10 +174,12 @@ tasks.register('installedTestJar', Jar) {
     from sourceSets.installedTest.output
     destinationDirectory = layout.buildDirectory.dir('probes')
     archiveFileName = 'quick-stack-nearby-installed-test.jar'
-    from('src/installedTest/metadata') {
-        into 'META-INF'
-        rename { 'neoforge.mods.toml' }
-        expand(loader_range: '[3,)')
+    if (newToml) {
+        from('src/installedTest/metadata') {
+            into 'META-INF'
+            rename { 'neoforge.mods.toml' }
+            expand(loader_range: '[3,)')
+        }
     }
     if (oldToml) {
         from('src/legacy/pack.mcmeta')

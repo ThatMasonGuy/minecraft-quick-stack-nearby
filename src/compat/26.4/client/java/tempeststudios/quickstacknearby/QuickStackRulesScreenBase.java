@@ -1,6 +1,5 @@
 package tempeststudios.quickstacknearby;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -12,9 +11,9 @@ abstract class QuickStackRulesScreenBase extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor extractor) {
-        paintScreen(new GuiGraphics(extractor), extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
+        paintScreen(new QuickStackGraphics(extractor), extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
         super.extractRenderState(extractor);
     }
 
-    protected abstract void paintScreen(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick);
+    protected abstract void paintScreen(QuickStackGraphics guiGraphics, int mouseX, int mouseY, float partialTick);
 }

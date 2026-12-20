@@ -48,12 +48,15 @@ ext.loader_version = versionProfile.getProperty('loader_version').trim()
 ext.loom_version = versionProfile.getProperty('loom_version').trim()
 ext.fabric_api_version = versionProfile.getProperty('fabric_api_version').trim()
 ext.target_java_version = versionProfile.getProperty('java_version') as int
-ext.minecraft_dependency = profileProperty('minecraft_dependency', "~${selectedMinecraftVersion}")
+def dependencyRule = profileProperty('minecraft_dependency', "~${selectedMinecraftVersion}")
 ext.compat_group = profileProperty('compat_group', minecraft_version_profile_id)
 ext.modrinth_game_versions = profileProperty('modrinth_game_versions', selectedMinecraftVersion)
 		.split(',')
 		.collect { it.trim() }
 		.findAll { !it.isEmpty() }
+ext.minecraft_dependency = dependencyRule == 'exact'
+		? modrinth_game_versions.collect { "=${it}".toString() }
+		: dependencyRule
 ext.unobfuscated_minecraft = profileProperty('unobfuscated_minecraft', 'false').toBoolean()
 ext.loom_plugin_id = unobfuscated_minecraft ? 'net.fabricmc.fabric-loom' : 'net.fabricmc.fabric-loom-remap'
 ext.fabric_dependency_configuration = unobfuscated_minecraft ? 'implementation' : 'modImplementation'
@@ -98,6 +101,7 @@ sourceSets {
 		runtimeClasspath += sourceSets.main.output
 		java {
 			srcDir "src/fabric/client/java"
+			srcDir "src/compat/${compat_group.startsWith('26.') ? 'extractor' : 'graphics'}/client/java"
 			srcDir "src/compat/${compat_group}/client/java"
 		}
 		resources {
@@ -123,7 +127,7 @@ processResources {
 			fabric_api_version: fabric_api_version,
 			java_version: target_java_version,
 			mixin_compatibility_level: "JAVA_${target_java_version}",
-			minecraft_dependency: minecraft_dependency,
+			minecraft_dependency: groovy.json.JsonOutput.toJson(minecraft_dependency),
 			minecraft_version_profile_id: minecraft_version_profile_id,
 			compat_group: compat_group,
 			modrinth_game_versions: modrinth_game_versions.join(',')
@@ -132,6 +136,7 @@ processResources {
 	inputs.properties(resourceProperties)
 
 	filesMatching("fabric.mod.json") {
+		filter { String line -> line.replace('"${minecraft_dependency}"', resourceProperties.minecraft_dependency) }
 		expand(resourceProperties)
 	}
 	filesMatching("*.mixins.json") {

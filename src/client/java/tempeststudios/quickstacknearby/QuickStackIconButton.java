@@ -1,6 +1,5 @@
 package tempeststudios.quickstacknearby;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 public final class QuickStackIconButton extends QuickStackCustomButtonBase {
@@ -22,7 +21,7 @@ public final class QuickStackIconButton extends QuickStackCustomButtonBase {
     }
 
     @Override
-    protected void paintButton(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void paintButton(QuickStackGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         QuickStackIconButtonRenderer.render(guiGraphics, getX(), getY(), isHoveredOrFocused());
     }
 }

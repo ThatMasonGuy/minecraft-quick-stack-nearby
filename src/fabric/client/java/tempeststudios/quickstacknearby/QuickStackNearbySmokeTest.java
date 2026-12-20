@@ -2,7 +2,6 @@ package tempeststudios.quickstacknearby;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -82,7 +81,7 @@ public final class QuickStackNearbySmokeTest {
         }
 
         @Override
-        protected void paintScreen(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        protected void paintScreen(QuickStackGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         }
     }
 }

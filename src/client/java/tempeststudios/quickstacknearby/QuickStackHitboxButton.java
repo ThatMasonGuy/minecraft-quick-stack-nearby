@@ -22,6 +22,6 @@ public class QuickStackHitboxButton extends QuickStackCustomButtonBase {
     }
 
     @Override
-    protected void paintButton(net.minecraft.client.gui.GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void paintButton(QuickStackGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
     }
 }
