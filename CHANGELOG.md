@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Moved the original Fabric launcher entrypoints and shared move tests out
+  of shipped classes. Check the Fabric jar hash across each launch and
+  require screen or movement evidence on the matching side.
+
 - Added exact Fabric candidates, seven installed NeoForge candidate ranges,
   dual legacy networking, a shared graphics adapter outside Minecraft's
   module and a read-only mixed-loader candidate workflow. No new release

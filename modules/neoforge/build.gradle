@@ -70,6 +70,7 @@ sourceSets {
         }
     }
     installedTest {
+        java.srcDir "${repo}/src/smoke/java"
         compileClasspath += sourceSets.main.compileClasspath + files(tasks.named('jar'))
     }
 }
@@ -144,7 +145,7 @@ def verifyNeoJar = tasks.register('verifyNeoJar') {
                     .collect { packagePath + it + '.class' }
             if (oldToml) required.add('pack.mcmeta')
             def forbidden = entries.findAll { it == 'fabric.mod.json' || it.contains('/installed/') ||
-                    it.contains('SmokeTest') || it.contains('QuickStackFabric') || it.startsWith('net/') }
+                    it.contains('SmokeTest') || it.contains('/smoke/') || it.contains('QuickStackFabric') || it.startsWith('net/') }
             if (!entries.containsAll(required) || forbidden) {
                 throw new GradleException("Missing ${required - entries}, unexpected ${forbidden}")
             }

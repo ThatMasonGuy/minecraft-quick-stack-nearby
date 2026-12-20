@@ -324,6 +324,9 @@ tasks.register('verifyReleaseMetadata') {
 			fabricJsonText = readEntryText(zip, 'fabric.mod.json')
 		}
 
+		if (entries.any { it.contains('SmokeTest') || it.contains('/smoke/') || it.contains('/installed/') }) {
+			throw new GradleException("Unexpected test classes in ${releaseJar.name}")
+		}
 		if (fabricJsonText.contains('${')) {
 			throw new GradleException("${releaseJar.name} contains unexpanded resource placeholders.")
 		}
@@ -389,7 +392,24 @@ tasks.register('verifyReleaseMetadata') {
 	}
 }
 
+// The probe uses the anchor's named mappings. Only the packaged player mod
+// goes through fabric.addMods and runtime remapping on the exact game.
+def compileSmokeProbe = tasks.register('compileSmokeProbe', JavaCompile) {
+	source fileTree('src/smoke/java'), fileTree('src/smoke/fabric/java')
+	classpath = sourceSets.main.output + sourceSets.client.output +
+			sourceSets.main.compileClasspath + sourceSets.client.compileClasspath
+	destinationDirectory = layout.buildDirectory.dir('classes/smokeProbe')
+	javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(target_java_version) }
+}
+tasks.register('smokeProbeJar', Jar) {
+	from(compileSmokeProbe)
+	from('src/smoke/fabric/resources')
+	destinationDirectory = layout.buildDirectory.dir("probes/${minecraft_version_profile_id}")
+	archiveFileName = 'quick-stack-nearby-smoke.jar'
+}
+
 tasks.register('buildRelease') {
+	dependsOn tasks.named('smokeProbeJar')
 	group = 'build'
 	description = 'Builds, collects, and verifies the active Minecraft version profile release jar.'
 	dependsOn tasks.named('build')
@@ -587,6 +607,10 @@ def filteredSmokeInstallSets = { List<Map> installSets ->
 	}
 }
 
+def sha512 = { File jar ->
+	java.security.MessageDigest.getInstance('SHA-512').digest(jar.bytes).encodeHex().toString()
+}
+
 def registerSmokeTasks = { List<String> profiles, String taskPrefix, String buildTaskPrefix, boolean applySelectionFilters, List<Map> installSets ->
 	def smokeTasks = []
 	def previousSmokeTask = null
@@ -606,6 +630,8 @@ def registerSmokeTasks = { List<String> profiles, String taskPrefix, String buil
 				def modListFile = layout.buildDirectory.file("smoke-mod-lists/${profileId}/${gameVersion}/${installSet.id}.txt")
 				def smokeLogFile = layout.buildDirectory.file("smoke-logs/${profileId}/${gameVersion}/${installSet.id}.log")
 				def smokeOutput = new ByteArrayOutputStream()
+				def stagedJar = new File(releaseJarDirectory.get().asFile, "${project.base.archivesName.get()}-${version}.jar")
+				def stagedHash
 				def runArguments = [
 						gradleWrapperExecutable,
 						installSet.launchTask,
@@ -636,12 +662,12 @@ def registerSmokeTasks = { List<String> profiles, String taskPrefix, String buil
 					ignoreExitValue = true
 
 					doFirst {
-						def releaseDir = releaseJarDirectory.get().asFile
-						def releaseJar = new File(releaseDir, "${project.base.archivesName.get()}-${version}.jar")
+						def releaseJar = stagedJar
 						if (!releaseJar.isFile()) {
 							throw new GradleException("Smoke test ${taskName} is missing release jar: ${releaseJar}")
 						}
 
+						stagedHash = sha512(releaseJar)
 						def modList = modListFile.get().asFile
 						modList.parentFile.mkdirs()
 						modList.text = releaseJar.absolutePath + System.lineSeparator()
@@ -651,14 +677,18 @@ def registerSmokeTasks = { List<String> profiles, String taskPrefix, String buil
 						def outputText = smokeOutput.toString('UTF-8')
 						def logFile = smokeLogFile.get().asFile
 						logFile.parentFile.mkdirs()
-						logFile.text = outputText
+						logFile.setText(outputText + "\nQUICKSTACKNEARBY_SHA512 ${stagedHash}\n", 'UTF-8')
+						if (sha512(stagedJar) != stagedHash) {
+							throw new GradleException("Jar changed during ${taskName}")
+						}
 						print outputText
 
 						def exitValue = executionResult.get().exitValue
 						if (exitValue != 0) {
 							throw new GradleException("Smoke test ${taskName} failed with exit code ${exitValue}. Log: ${logFile}")
 						}
-						if (!outputText.contains(installSet.passMarker)) {
+						def behavior = installSet.kind == 'client' ? 'QUICKSTACKNEARBY_SCREEN_COMPAT_PASS' : 'selfTestItemsMoved=48'
+						if (!outputText.contains(installSet.passMarker) || !outputText.contains(behavior)) {
 							throw new GradleException("Smoke test ${taskName} did not print ${installSet.passMarker}. Log: ${logFile}")
 						}
 					}

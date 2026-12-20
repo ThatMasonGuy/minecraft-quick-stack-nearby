@@ -1,5 +1,17 @@
 # TODO
 
+## Isolated probes · 2026-12-21
+
+Fabric 1.21.1 passed on both sides using the separate named smoke jar.
+Both launch logs match SHA-512 58d5dd62...8988758. NeoForge 26.3 passed
+both sides with the same extracted move checks and a 0ce438b1...a3615
+player jar. All nine Fabric builds passed. Both connected NeoForge
+1.21.1 sessions passed again in connected-nmj1p5hg. The player jars
+reject test classes. Candidate run
+50647322004 is still underway (retry 50647603344 for the Maven Central
+429 on 1.21.11). Keep the promotion gate closed until the affected jobs
+pass. Next wire the separate release planner to the smoke evidence.
+
 ## Candidate matrix · 2026-12-21
 
 Keep all seven NeoForge groups and the two new Fabric groups in

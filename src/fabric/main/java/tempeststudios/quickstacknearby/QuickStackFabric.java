@@ -10,6 +10,5 @@ public final class QuickStackFabric implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) ->
                 QuickStackCommands.register(dispatcher));
         QuickStackNetworking.register();
-        QuickStackNearbyServerSmokeTest.registerIfEnabled();
     }
 }

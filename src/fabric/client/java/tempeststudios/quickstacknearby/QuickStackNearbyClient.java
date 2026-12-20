@@ -11,7 +11,6 @@ public final class QuickStackNearbyClient implements ClientModInitializer {
     public void onInitializeClient() {
         registerKeyMapping(QuickStackHotkey.create());
         ClientTickEvents.END_CLIENT_TICK.register(QuickStackHotkey::tick);
-        QuickStackNearbySmokeTest.registerIfEnabled();
     }
 
     private static KeyMapping registerKeyMapping(KeyMapping keyMapping) {

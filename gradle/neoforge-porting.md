@@ -9,7 +9,11 @@ is involved. The Fabric ID remains quick-stack-nearby. The NeoForge mod ID
 is quickstacknearby because the loader forbids hyphens. Both compile the
 same main, client and Minecraft compatibility sources, including the Inv+
 reservation bridge, local fallback, translations and button mixins.
-The Fabric bootstrap and test callbacks live under src/fabric. The
+The Fabric bootstrap lives under src/fabric. The launcher loads a
+separate named probe from build/probes, compiled from src/smoke/fabric
+and the shared move checks in src/smoke/java. Only the packaged mod goes
+through fabric.addMods. NeoForge compiles the same checks into its separate
+installed test jar. The
 independent ModDevGradle build uses the root wrapper and version. Its
 physical client registers the mapping and handles ticks. The dedicated
 entry point never initializes the screen code.
@@ -19,7 +23,7 @@ server_config.json and quick_stack_rules.json formats. Linux uses
 $XDG_DATA_HOME/tempest-studios/quick-stack-nearby or the existing home
 fallback. Test instances override APPDATA and XDG_DATA_HOME.
 
-## Reproduce the 1.21.1 candidate
+## Reproduce 1.21.1 on the shared candidate
 
 From the root with Java 25 running Gradle, expose JAVA_HOME_17_X64,
 JAVA_HOME_21_X64 and JAVA_HOME_25_X64. Use Python 3.11+, x64 Windows
@@ -30,8 +34,8 @@ Supply an accepted test EULA as build/neo-matrix/eula.txt or pass
 ```powershell
 .\gradlew.bat -p modules/neoforge build installedTestJar loopbackJar --no-daemon --console=plain
 python -B modules/neoforge/prepare.py --games 1.21.1
-python -B modules/neoforge/smoke.py 1.21.1 --games 1.21.1 --jobs 2
-python -B modules/neoforge/loopback.py 1.21.1
+python -B modules/neoforge/smoke.py 1.20.5-1.21.8 --games 1.21.1 --jobs 2
+python -B modules/neoforge/loopback.py 1.20.5-1.21.8
 ```
 
 The separate installed test mod checks inventory injection, click handling
@@ -70,3 +74,7 @@ ea18ceb8f65cee62bc986626422f16d028645c3dc6cd692eb9c259e3f0a3795d.
 Local logs are in smoke-n6w1ql8u and connected-o8bfgmuv under build/neo-matrix.
 The second launch restored the server range and client rules. Both clients
 observed slot counts 2, 7, 5 and 9 and both server logs confirmed 22 dirt.
+
+After separating the probes the 1.20.5-1.21.8 candidate passed the same
+two connected sessions on 1.21.1. See connected-nmj1p5hg for SHA-256
+d6684a70e1567471bac73e688ca58534ddf4de0d0764223b20551efb95d894e5.

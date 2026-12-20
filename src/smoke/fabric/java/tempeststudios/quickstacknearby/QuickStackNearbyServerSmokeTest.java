@@ -2,6 +2,7 @@ package tempeststudios.quickstacknearby;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
+import tempeststudios.quickstacknearby.smoke.MoveChecks;
 
 import java.lang.reflect.Method;
 
@@ -34,7 +35,7 @@ public final class QuickStackNearbyServerSmokeTest {
             return;
         }
 
-        QuickStackMoveEngine.SelfTestResult selfTestResult = QuickStackMoveEngine.runSelfTest();
+        MoveChecks.SelfTestResult selfTestResult = MoveChecks.runSelfTest();
         if (!selfTestResult.passed()) {
             throw new IllegalStateException("Quick stack move self-test failed: " + selfTestResult.result());
         }

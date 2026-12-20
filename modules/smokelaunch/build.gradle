@@ -39,6 +39,10 @@ sourceSets {
 }
 
 dependencies {
+	if (smokeTestEnabled) {
+		def profile = rootProject.property('quickstacknearby_smoke_release_profile')
+		runtimeOnly files(rootProject.layout.buildDirectory.file("probes/${profile}/quick-stack-nearby-smoke.jar"))
+	}
 	minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
 	if (!rootProject.unobfuscated_minecraft) {
 		mappings loom.officialMojangMappings()

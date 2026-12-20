@@ -14,7 +14,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
-import tempeststudios.quickstacknearby.QuickStackMoveEngine;
+import tempeststudios.quickstacknearby.smoke.MoveChecks;
 import tempeststudios.quickstacknearby.QuickStackRequestPayload;
 import tempeststudios.quickstacknearby.QuickStackServerConfig;
 import tempeststudios.quickstacknearby.QuickStackService;
@@ -35,7 +35,7 @@ public final class InstalledTest {
         if (config.horizontalRadius() != 6 || config.verticalRadius() != 3) {
             throw new IllegalStateException("Expected isolated range 6 x 3");
         }
-        var result = QuickStackMoveEngine.runSelfTest();
+        var result = MoveChecks.runSelfTest();
         if (!result.passed() || result.result().itemsMoved() != 48) {
             throw new IllegalStateException("Move, rules or double chest regression");
         }

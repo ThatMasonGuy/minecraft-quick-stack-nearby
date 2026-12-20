@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "quick-stack-nearby-smoke",
+  "version": "1.0.0",
+  "name": "Quick Stack Nearby installed checks",
+  "entrypoints": {
+    "main": ["tempeststudios.quickstacknearby.QuickStackNearbyServerSmokeTest::registerIfEnabled"],
+    "client": ["tempeststudios.quickstacknearby.QuickStackNearbySmokeTest::registerIfEnabled"]
+  },
+  "depends": { "quick-stack-nearby": "*" }
+}
