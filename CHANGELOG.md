@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Preferred the existing NeoForge mirror for the plugin's Gson dependency
+  after repeated rate limits on the Gradle Plugin Portal redirect.
+
 - Restricted the CurseForge 26.x plan to the four available stable
   labels after the upload catalog rejected the snapshot. Retained the
   snapshot in the Modrinth plan and launcher matrix.

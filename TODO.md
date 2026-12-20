@@ -1,5 +1,14 @@
 # TODO
 
+## Plugin download reliability · 2026-12-21
+
+GitHub jobs 156280836571 and 156284634450 received Maven Central 429s
+while resolving Gson 2.10.1 for the NeoForge plugin. Use the existing
+NeoForge repository first for that group only. Both POMs were available
+and the jar checksum matched Central. The 1.20.2-1.20.4 local build,
+metadata and installedTestJar passed. Recheck on a clean hosted worker
+during the next full dry run.
+
 ## CurseForge snapshot exception · 2026-12-21
 
 Hosted preflight 50648540241 verified that the catalog lacks the
