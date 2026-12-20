@@ -34,6 +34,9 @@ or ambiguous labels stop the run.
 
 ## Rehearse without uploads
 
+See the [0.5.0 dry run](verification/0.5.0-dry-run.md) for a completed
+matrix, per-job links, paired store hashes and the snapshot exception.
+
 ```powershell
 python -B -m unittest discover -s scripts
 gh workflow run modrinth-publish.yml --ref main -f dry_run=true -f destination=both

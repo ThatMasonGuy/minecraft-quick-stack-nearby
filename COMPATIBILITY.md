@@ -59,6 +59,10 @@ games for that file. Modrinth retains all five. Both use the same bytes.
 
 ## Evidence and limits
 
+The [full 0.5.0 rehearsal](gradle/verification/0.5.0-dry-run.md) passed
+all 102 launches on 14 jars. Both store plans matched the tested SHA-512
+for each group. The earlier candidate failures below are resolved.
+
 The [0.4.1 release validation](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48728657008)
 preceded this migration. On 2026-12-21 the
 [candidate matrix](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50647322004)

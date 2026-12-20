@@ -1,6 +1,25 @@
 # TODO
 
-## Operating guides and verification · 2026-12-21
+## 0.5.0 rehearsal complete · 2026-12-21
+
+The [full rehearsal](gradle/verification/0.5.0-dry-run.md) on af6feee
+passed all 102 client and server launches. Downloaded all 14 jars and
+matched both plans per jar to each SHA-512. No files or listings changed
+on either store. The only follow-up changes were optional diagnostics
+and documentation. Review the draft from branch `codex/multiloader-store-sync`.
+
+After a separately approved merge, run both read-only dispatches in the
+[listing guide](gradle/modrinth-project-pages.md#verify-the-result) and
+record the main SHA, run URLs and step results. Confirm the CurseForge-only
+run skips the live Modrinth step. The two public listings still say Fabric
+API is required. Review that wording separately for NeoForge. Keep release
+authorization, live listing edits and merging separate.
+
+## Migration history
+
+The dated entries below record what was known at each step. The newest checkpoint above takes precedence.
+
+### Operating guides and verification · 2026-12-21
 
 The root instructions and guides now cover a single mod with independent
 Fabric and NeoForge builds. The local 14-jar builds and 54 offline tests
@@ -9,10 +28,6 @@ dry run 50649855708, including the release report and every validated
 artifact, before opening the draft. After a separately approved merge
 perform the two listing checks in gradle/modrinth-project-pages.md.
 No listing edits, release uploads, tags or merges have been requested.
-
-## Migration history
-
-The dated entries below record what was known at each step. The newest checkpoint above takes precedence.
 
 ### Release diagnostics · 2026-12-21
 

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Verified both 0.5.0 store plans for each of the 14 downloaded jars.
+  Recorded the 102 successful launches, SHA-512 values, local comparison
+  and limits in [the rehearsal record](gradle/verification/0.5.0-dry-run.md).
+
 - Replaced stale split-mod and Fabric-only instructions with the player
   installation guide, toolchain setup, candidate promotion, launcher and
   connected checks, operating playbook and release recovery references.
