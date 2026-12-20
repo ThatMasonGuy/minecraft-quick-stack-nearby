@@ -51,6 +51,21 @@ For a requested edit, update the copy here first. Check version claims against
 [the compatibility table](../COMPATIBILITY.md) and get the change committed
 and reviewed. Local commands include uncommitted edits.
 
+### Release checklist
+
+Use Git and `gh` to keep this file and the [release records](modrinth-publishing.md#keep-release-files-in-sync)
+in sync with GitHub. For the NeoForge release, replace the blanket
+Fabric API requirement in the installation section with wording such as
+“On Fabric, install Fabric API too. NeoForge needs no additional mod.”
+Check the text against the release files and commit it for review
+before any live change.
+
+Use the CLI for both descriptions and the Modrinth summary. The only
+browser exception is an authorized change to the CurseForge short summary.
+If it already matches, leave it alone. Otherwise copy the Summary from the
+reviewed commit into General and verify the public result using the CLI.
+Record the source SHA, run links and readback under Live Update Record.
+
 ### Push the CurseForge description
 
 **Check first.** With the reviewed copy on `main`, run the following from
@@ -202,6 +217,10 @@ Is your Minecraft version missing, or is there a feature you’d like to see?
 [Open a GitHub issue](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/issues/new). Include the mod name and Minecraft version so I can look into it.
 
 ## Live Update Record
+
+- 2026-12-21 Brisbane. After updating the release checklist, the two public
+  read checks matched again. The parsed summary and description were
+  unchanged. The gallery preview completed without writes.
 
 - 2026-12-21 Brisbane. Local read-only checks matched Modrinth and CFWidget
   including both gallery previews. Original source fields compared equal

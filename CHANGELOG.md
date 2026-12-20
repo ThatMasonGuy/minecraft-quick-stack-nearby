@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Verified 100 launches and the 28 matching stable-only store plans in the
+  [new 0.5.0 rehearsal](gradle/verification/0.5.0-dry-run.md). Added the
+  CLI release checklist and the CurseForge short summary exception.
+
 - Dropped the 26.3 snapshot from the Fabric build, runtime matrix and
   store plans. The 26.2 anchor uses an exact four-game dependency.
   Removed the CurseForge exception and added regression tests for equal
@@ -9,7 +13,7 @@
 
 - Verified both 0.5.0 store plans for each of the 14 downloaded jars.
   Recorded the 102 successful launches, SHA-512 values, local comparison
-  and limits in [the rehearsal record](gradle/verification/0.5.0-dry-run.md).
+  and limits in [the first rehearsal record](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/blob/a10844a498afe5a6ea886f31361be3029928e805/gradle/verification/0.5.0-dry-run.md).
 
 - Replaced stale split-mod and Fabric-only instructions with the player
   installation guide, toolchain setup, candidate promotion, launcher and

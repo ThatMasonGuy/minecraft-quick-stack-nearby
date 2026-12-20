@@ -1,6 +1,29 @@
 # TODO
 
-## Stable Minecraft releases only · 2026-12-21
+## Stable 0.5.0 release candidate verified · 2026-12-21
+
+[Draft PR #6](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/pull/6) includes the stable-only
+[rehearsal](gradle/verification/0.5.0-dry-run.md) at 895af32. All 100 launches passed and all
+28 plans matched the 14 jars. The working release version remains 0.5.0.
+No store uploads or listing edits were made.
+
+After a separately approved merge, run the two read-only listing workflows
+and record their URLs, main SHA and step results in the
+[Live Update Record](gradle/modrinth-project-pages.md#live-update-record).
+Confirm the CurseForge-only run skips the Modrinth read.
+
+When the release is approved, follow the [file checklist](gradle/modrinth-publishing.md#keep-release-files-in-sync)
+and [listing checklist](gradle/modrinth-project-pages.md#release-checklist).
+Clarify that only Fabric needs Fabric API in the installation text. Keep
+files and release records in sync with GitHub via Git and `gh`. Use the
+CLI for listing changes except for the CurseForge short summary, which
+can use the browser if it needs changing.
+
+## Migration history
+
+The dated entries below record what was known at each step. The newest checkpoint above takes precedence.
+
+### Stable Minecraft releases only · 2026-12-21
 
 Replaced the snapshot anchor with 26.2. The `26.x` selection now
 publishes as `26.1-26.2`. One packaged jar passed the client and dedicated
@@ -13,13 +36,9 @@ from the branch before updating [draft PR #6](https://github.com/ThatMasonGuy/mi
 Expect 14 jars, 100 launches and 28 plans with identical game coverage
 per jar. Keep merging, publishing and live edits separate.
 
-## Migration history
-
-The dated entries below record what was known at each step. The newest checkpoint above takes precedence.
-
 ### First 0.5.0 rehearsal · 2026-12-21
 
-The [full rehearsal](gradle/verification/0.5.0-dry-run.md) on af6feee
+The [first rehearsal](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/blob/a10844a498afe5a6ea886f31361be3029928e805/gradle/verification/0.5.0-dry-run.md) on af6feee
 passed all 102 client and server launches. Downloaded all 14 jars and
 matched both plans per jar to each SHA-512. No files or listings changed
 on either store. The only follow-up changes were optional diagnostics

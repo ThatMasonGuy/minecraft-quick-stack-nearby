@@ -28,8 +28,7 @@ pins are beta builds, including both 26.4 games. See
 [Fabric profiles](gradle/version-profiles/README.md).
 
 The Fabric `26.x` profile publishes as `26.1-26.2`. Its packaged
-metadata lists four exact versions so a prerelease between those games
-and 26.3 cannot satisfy an open version range.
+metadata accepts only the four stable games listed in the table.
 
 ## Why these boundaries exist
 
@@ -58,9 +57,9 @@ and 26.3 cannot satisfy an open version range.
 
 ## Evidence and limits
 
-The [first 0.5.0 rehearsal](gradle/verification/0.5.0-dry-run.md)
-predates the new 26.2 anchor. See [the launcher record](gradle/smoke-tests.json)
-for its replacement and four exact runtime checks.
+The [0.5.0 rehearsal](gradle/verification/0.5.0-dry-run.md) passed all
+100 launches on 14 jars. Each pair of store plans matched the tested
+SHA-512 and included the same Minecraft versions.
 
 The [0.4.1 release validation](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48728657008)
 preceded this migration. On 2026-12-21 the

@@ -31,8 +31,8 @@ CurseForge labels stop the run before any uploads.
 
 ## Rehearse without uploads
 
-The [first 0.5.0 dry run](verification/0.5.0-dry-run.md) predates the
-new Fabric `26.x` anchor. Use a fresh run for current release plans.
+The [0.5.0 dry run](verification/0.5.0-dry-run.md) includes the
+26.2 anchor, validation job links and hashes for both store plans.
 
 ```powershell
 python -B -m unittest discover -s scripts
@@ -75,6 +75,44 @@ the selected launcher matrix, `prepareModrinthUploads` writes
 Use the [NeoForge guide](neoforge-porting.md) for installed tests.
 The original local `publishModrinth` still requires a token and
 `-Pmodrinth_confirm_publish=true`. Reserve it for an explicit local request.
+
+## Keep release files in sync
+
+For an authorized release, use Git and `gh` from the repository root.
+Keep source changes on focused branches and verify the remote after each
+push. Use `gh pr view` to check the head commit and `gh pr checks` to
+follow CI. Merge only with approval.
+
+1. Before upload, reconcile `gradle.properties`, the player notes,
+   profiles, launcher records, README, COMPATIBILITY, TODO, CHANGELOG and
+   the [listing source](modrinth-project-pages.md). Preserve past release
+   notes. Check both public pages. Prepare any wording changes in Git.
+2. Fetch the approved merge, check the working tree and verify the source
+   commit on GitHub. A clean checkout on the same commit as `origin/main`
+   avoids publishing from an unexpected revision.
+
+   ```powershell
+   git fetch origin
+   git status --short --branch
+   git rev-parse HEAD origin/main
+   gh api repos/ThatMasonGuy/minecraft-quick-stack-nearby/git/ref/heads/main --jq .object.sha
+   ```
+
+3. Dispatch the authorized file workflow using `gh workflow run`. Match
+   `gh run view <run-id> --json headSha,conclusion,url` to the approved
+   commit. Download the report with `gh run download`. Compare file IDs,
+   labels, notes and SHA-512 values with the actual store files. Check
+   CurseForge approval separately.
+4. For a successful release, publish the annotated tag with Git and use
+   `gh release create` with `--verify-tag` and a reviewed notes file.
+   Confirm the tag resolves to the released commit and the GitHub release
+   has links to both stores and no jar attachments.
+5. Sync separately authorized listing changes with the [listing CLI](modrinth-project-pages.md#sync-the-listings).
+   The CurseForge short summary is the only browser exception. Recheck
+   both pages with the read-only commands. Use Git and `gh` to commit,
+   push and review the final release status in the README, compatibility
+   guide, changelog, TODO and evidence records. Keep the release tag on
+   the source commit even when documenting results later.
 
 ## Future authorized release and recovery
 

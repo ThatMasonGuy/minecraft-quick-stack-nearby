@@ -84,6 +84,12 @@ runs offline tests.
 
 ## Releases and listings
 
+At release time, keep all release files and evidence in sync with
+GitHub using Git and the GitHub CLI. Follow the [release checklist](gradle/modrinth-publishing.md#keep-release-files-in-sync).
+Use the CLI for both store descriptions and the Modrinth summary. The only
+browser exception is the CurseForge short summary when an authorized edit
+is needed. Compare the public result with the committed source.
+
 Use `modrinth-publish.yml` for both stores. Rehearsals default to
 `dry_run=true`. Live uploads require separate authorization and a fresh
 manual run on current main. The live workflow already validates all jars.
