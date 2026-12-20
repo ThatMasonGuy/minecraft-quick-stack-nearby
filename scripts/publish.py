@@ -93,9 +93,21 @@ def curseforge_ids(catalog, versions, loaders=("fabric",)):
     return found
 
 
+def curseforge_target(profile, games):
+    # The upload catalog has no 26.3-snapshot-1 (preflight 50648540241).
+    # Keep testing it and retain the original Modrinth profile. Never
+    # substitute a stable 26.3 label, which belongs to a different jar.
+    if profile == "26.1-26.3-snapshot-1":
+        if games != ["26.1", "26.1.1", "26.1.2", "26.2", "26.3-snapshot-1"]:
+            raise ValueError("Review CurseForge coverage for the changed 26.x profile")
+        return "26.1-26.2", games[:-1]
+    return profile, games
+
+
 def curseforge_metadata(data, ids, fabric_api_id, profile):
     [loader] = data["loaders"]
-    labels = [*data["game_versions"], LOADERS[loader], "Client", "Server"]
+    profile, games = curseforge_target(profile, data["game_versions"])
+    labels = [*games, LOADERS[loader], "Client", "Server"]
     display = profile if loader == "fabric" else f"NeoForge {profile.removeprefix('neoforge-')}"
     metadata = {
         "displayName": f"Quick Stack Nearby {data['version_number'].split('+')[0]} ({display})",
@@ -283,7 +295,13 @@ def validated(config, selection, root, channel, status):
 def preflight(selection, stores):
     ids = {}
     if "curseforge" in stores:
-        games = [v for p in selection.values() for v in p["modrinth_game_versions"].split(",")]
+        games = []
+        for profile in selection.values():
+            versions = profile["modrinth_game_versions"].split(",")
+            label, supported = curseforge_target(profile["profile_id"], versions)
+            if versions != supported:
+                print(f"CurseForge {label} covers {supported}. Modrinth also retains 26.3-snapshot-1.")
+            games.extend(supported)
         loaders = {profile["loader"] for profile in selection.values()}
         ids = curseforge_ids(request("curseforge", "/api/game/versions"), games, loaders)
         print("Resolved CurseForge labels", ids)
@@ -338,7 +356,8 @@ def deliver(config, jars, stores, ids, publish):
         if "curseforge" in stores:
             cf = curseforge_metadata(data, ids, config["curseforge_fabric_api_project_id"], pid)
             route = f"/api/projects/{config['curseforge_project_id']}/upload-file"
-            cf_name = filename if data["loaders"] == ["neoforge"] else f"{filename[:-4]}-mc{pid}.jar"
+            label, _ = curseforge_target(pid, data["game_versions"])
+            cf_name = filename if data["loaders"] == ["neoforge"] else f"{filename[:-4]}-mc{label}.jar"
             uploads.append(("curseforge", pid, route, "metadata", cf, cf_name, jar))
 
     output = Path("release-report")

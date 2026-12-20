@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Restricted the CurseForge 26.x plan to the four available stable
+  labels after the upload catalog rejected the snapshot. Retained the
+  snapshot in the Modrinth plan and launcher matrix.
+
 - Selected the correct inventory render callback by graphics API and
   linked the actual player permission method across the Level to ServerLevel
   descriptor change. Retained checks on both halves of double chests.

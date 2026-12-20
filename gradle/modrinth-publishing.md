@@ -24,6 +24,14 @@ takes one loader and the tested games. Fabric retains `+mc<profile_id>`.
 NeoForge uses `+neoforge-mc<range>`. CurseForge adds a Minecraft suffix to
 the Fabric filename. The bytes are identical to the tested Modrinth file.
 
+The [catalog check](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50648540241)
+found no CurseForge entry for 26.3-snapshot-1. The Fabric 26.x jar
+still launches all five games and keeps its original Modrinth suffix.
+CurseForge displays 26.1-26.2 with 26.1, 26.1.1, 26.1.2 and 26.2 only.
+Stable 26.3 has a separate jar. The single exception in
+`curseforge_target` fails if that range changes. All other missing
+or ambiguous labels stop the run.
+
 ## Rehearse without uploads
 
 ```powershell

@@ -1,5 +1,13 @@
 # TODO
 
+## CurseForge snapshot exception · 2026-12-21
+
+Hosted preflight 50648540241 verified that the catalog lacks the
+26.3-snapshot-1 label. Retain the complete tested 26.x group on Fabric
+and Modrinth. Only the CurseForge label list and filename use 26.1-26.2.
+53 offline tests pass, including refusal of missing stable labels. Inspect
+both hosted plans for this group during the full dry run.
+
 ## Runtime corrections · 2026-12-21
 
 Candidate run 50647322004 showed a NoSuchMethodError at the server's
