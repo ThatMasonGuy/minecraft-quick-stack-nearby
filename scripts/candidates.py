@@ -3,7 +3,7 @@ import json
 import os
 from pathlib import Path
 
-from store_page import properties
+from mod_properties import properties
 
 
 def split(value):

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added a guarded two-store release planner with per-loader workers,
+  independent metadata and gameplay log checks, verified artifact recovery,
+  exact-byte store plans and bounded parallel push and PR builds. Tested
+  uploads, partial failures and dispatch guards offline.
+
 - Moved the original Fabric launcher entrypoints and shared move tests out
   of shipped classes. Check the Fabric jar hash across each launch and
   require screen or movement evidence on the matching side.

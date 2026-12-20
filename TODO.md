@@ -1,5 +1,15 @@
 # TODO
 
+## Guarded two-store planner · 2026-12-21
+
+All 52 offline tests and actionlint passed. The Fabric 26.3 local
+publishModrinthDryRun passed both sides. Revalidating its actual jar,
+logs and Gradle metadata with mock catalog IDs produced matching plans
+(SHA-512 b8b3d834...ee0ffa8). Both connected NeoForge runs passed after
+probe extraction. Use the manual workflow to verify real catalog labels.
+Complete the candidate evidence review before changing release flags.
+See gradle/modrinth-publishing.md for recovery and authorization rules.
+
 ## Isolated probes · 2026-12-21
 
 Fabric 1.21.1 passed on both sides using the separate named smoke jar.

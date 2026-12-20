@@ -10,16 +10,11 @@ import sys
 from pathlib import Path
 from typing import NamedTuple
 
+from mod_properties import properties
+
 ROOT = Path(__file__).resolve().parents[1]
 COPY = ROOT / "gradle/modrinth-project-pages.md"
 AGENT = "ThatMasonGuy/minecraft-quick-stack-nearby (project page)"
-
-
-def properties(path):
-    # The release inputs use simple key=value lines without escapes or continuations.
-    lines = Path(path).read_text(encoding="utf-8").splitlines()
-    return dict(line.strip().split("=", 1) for line in lines
-                if "=" in line and not line.lstrip().startswith(("#", "!")))
 
 
 def get_json(host, path, headers):
