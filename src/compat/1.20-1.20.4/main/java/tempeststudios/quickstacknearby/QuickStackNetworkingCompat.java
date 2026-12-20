@@ -9,10 +9,7 @@ final class QuickStackNetworkingCompat {
     static void register() {
         ServerPlayNetworking.registerGlobalReceiver(
                 QuickStackLegacyPayloadCompat.TYPE,
-                (payload, player, responseSender) -> QuickStackService.quickStack(
-                        player,
-                        QuickStackMoveEngine.SourceRules.fromPayloadRules(payload.request().slotRules())
-                )
+                (payload, player, responseSender) -> QuickStackService.handleRequest(player, payload.request())
         );
     }
 }

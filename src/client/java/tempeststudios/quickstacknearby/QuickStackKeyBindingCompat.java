@@ -19,36 +19,7 @@ final class QuickStackKeyBindingCompat {
     private QuickStackKeyBindingCompat() {
     }
 
-    static KeyMapping register(String translationKey, int defaultKeyCode) {
-        return registerKeyMapping(createKeyMapping(translationKey, defaultKeyCode));
-    }
-
-    private static KeyMapping registerKeyMapping(KeyMapping keyMapping) {
-        Throwable failure = null;
-        for (String helperClassName : new String[]{
-                "net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper",
-                "net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper"
-        }) {
-            for (String methodName : new String[]{"registerKeyMapping", "registerKeyBinding"}) {
-                try {
-                    Class<?> helperClass = Class.forName(helperClassName);
-                    Method register = helperClass.getMethod(methodName, KeyMapping.class);
-                    Object registered = register.invoke(null, keyMapping);
-                    return registered instanceof KeyMapping ? (KeyMapping) registered : keyMapping;
-                } catch (ReflectiveOperationException | RuntimeException e) {
-                    failure = e;
-                }
-            }
-        }
-
-        IllegalStateException exception = new IllegalStateException("Failed to register keybinding");
-        if (failure != null) {
-            exception.addSuppressed(failure);
-        }
-        throw exception;
-    }
-
-    private static KeyMapping createKeyMapping(String translationKey, int defaultKeyCode) {
+    static KeyMapping createKeyMapping(String translationKey, int defaultKeyCode) {
         Throwable categoryFailure = null;
         try {
             return createCategoryKeyMapping(translationKey, defaultKeyCode);

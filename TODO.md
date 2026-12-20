@@ -1,5 +1,15 @@
 # TODO
 
+## 1.21.1 prototype · 2026-12-21
+
+Prepared 0.5.0 with shared gameplay, rules, UI, config and a new
+[NeoForge candidate](gradle/neoforge-porting.md). All nine Fabric profiles
+built. Focused Fabric 1.21.1 also passed on 0.5.0 including the new inventory
+checks. The installed NeoForge 21.1.268 test and both connected sessions
+passed after fixing a shared right-click crash. See the guide for hashes
+and log directories. Next test adjacent installed runtimes, including
+legacy networking and the 26.4.1 patch. Keep candidate jars out of uploads.
+
 ## Store listing checks · 2026-12-21
 
 Started from origin/main f703725 (0.4.1). The two stores match, including

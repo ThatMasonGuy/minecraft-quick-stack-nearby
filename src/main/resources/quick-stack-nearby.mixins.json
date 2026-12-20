@@ -4,7 +4,7 @@
   "compatibilityLevel": "${mixin_compatibility_level}",
   "client": [
     "AbstractContainerScreenAccessor",
-    "AbstractRecipeBookScreenMixin",
+    "InventoryRecipeBookMixin",
     "QuickStackInventoryScreenMixin",
     "QuickStackInventoryMouseClickedMixin",
     "ScreenAccessor"

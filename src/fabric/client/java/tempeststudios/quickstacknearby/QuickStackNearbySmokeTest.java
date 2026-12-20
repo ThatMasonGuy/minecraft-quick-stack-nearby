@@ -4,6 +4,10 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+
+import java.util.Arrays;
 
 public final class QuickStackNearbySmokeTest {
     private static final String SMOKE_TEST_PROPERTY = "quickstacknearby.smokeTest";
@@ -37,6 +41,15 @@ public final class QuickStackNearbySmokeTest {
         }
         ticks++;
         if (!screenCompatChecked && ticks >= 5) {
+            if (!QuickStackRulesButtonScreen.class.isAssignableFrom(InventoryScreen.class)
+                    || Arrays.stream(AbstractContainerScreen.class.getDeclaredMethods())
+                    .noneMatch(method -> method.getName().contains("quickStackNearby$onMouseClicked"))) {
+                throw new IllegalStateException("Missing inventory or mouse injection");
+            }
+            QuickStackIconButton button = new QuickStackIconButton(8, 8, Component.literal("Smoke"), pressed -> {});
+            if (!button.isMouseOver(10, 10) || button.isMouseOver(2, 2)) {
+                throw new IllegalStateException("Button hit test failed");
+            }
             SmokeScreen smokeScreen = new SmokeScreen();
             ClientScreenCompat.setScreen(client, smokeScreen);
             ClientScreenCompat.setScreen(client, null);

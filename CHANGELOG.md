@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Share Quick Stack logic between Loom and an independent ModDevGradle 1.21.1 candidate. Add isolated inventory, transfer and reconnect tests. Fix the missing recipe-book target and hold the pressed widget across screen removal.
+
 - Add independent Modrinth and CurseForge checks with guarded updates, gallery resolution and offline request tests. Preserve existing page fields and the gallery workflow.
 
 - Replace redundant version and download footers in Modrinth descriptions with a GitHub issue link for missing versions and feature requests.

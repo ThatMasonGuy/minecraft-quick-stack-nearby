@@ -1,6 +1,8 @@
 # Quick Stack Nearby
 
-A Fabric mod for Terraria-style "quick stack to nearby chests" in Minecraft.
+Quick stack matching items into nearby containers from your inventory in Minecraft Java.
+The released builds use Fabric. The [NeoForge port](gradle/neoforge-porting.md)
+is in testing for 0.5.0.
 
 The intended final shape is client and server together for multiplayer, and a
 single client install for offline singleplayer where the integrated server runs

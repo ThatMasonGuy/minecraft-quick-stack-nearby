@@ -22,6 +22,10 @@ public final class QuickStackService {
     private QuickStackService() {
     }
 
+    public static QuickStackMoveEngine.Result handleRequest(ServerPlayer player, QuickStackRequestPayload request) {
+        return quickStack(player, QuickStackMoveEngine.SourceRules.fromPayloadRules(request.slotRules()));
+    }
+
     public static QuickStackMoveEngine.Result quickStack(ServerPlayer player) {
         return quickStack(player, QuickStackMoveEngine.SourceRules.EMPTY);
     }

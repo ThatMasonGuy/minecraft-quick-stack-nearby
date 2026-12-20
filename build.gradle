@@ -86,6 +86,7 @@ loom {
 sourceSets {
 	main {
 		java {
+			srcDir "src/fabric/main/java"
 			srcDir "src/compat/${compat_group}/main/java"
 		}
 		resources {
@@ -96,6 +97,7 @@ sourceSets {
 		compileClasspath += sourceSets.main.output
 		runtimeClasspath += sourceSets.main.output
 		java {
+			srcDir "src/fabric/client/java"
 			srcDir "src/compat/${compat_group}/client/java"
 		}
 		resources {
@@ -341,7 +343,7 @@ tasks.register('verifyReleaseMetadata') {
 		if (fabricMetadata.environment != '*') {
 			throw new GradleException("${releaseJar.name} declares environment ${fabricMetadata.environment}, expected *.")
 		}
-		if (!(fabricMetadata.entrypoints?.main ?: []).contains('tempeststudios.quickstacknearby.QuickStackNearby')) {
+		if (!(fabricMetadata.entrypoints?.main ?: []).contains('tempeststudios.quickstacknearby.QuickStackFabric')) {
 			throw new GradleException("${releaseJar.name} is missing the common Quick Stack Nearby entrypoint.")
 		}
 		if (!(fabricMetadata.entrypoints?.client ?: []).contains('tempeststudios.quickstacknearby.QuickStackNearbyClient')) {

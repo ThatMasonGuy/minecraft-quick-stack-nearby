@@ -1,16 +1,16 @@
 package tempeststudios.quickstacknearby.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Pseudo;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import tempeststudios.quickstacknearby.RecipeBookAwareButtonScreen;
 
-@Pseudo
-@Mixin(targets = "net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen")
-public abstract class AbstractRecipeBookScreenMixin {
-    @Inject(method = {"render", "extractRenderState"}, at = @At("HEAD"), require = 0)
+// This concrete screen renders on both sides of the 1.21.2 recipe book superclass change.
+@Mixin(InventoryScreen.class)
+public abstract class InventoryRecipeBookMixin {
+    @Inject(method = {"render", "extractRenderState"}, at = @At("HEAD"), require = 1)
     private void quickStackNearby$updateButtonsOnRecipeBookRender(CallbackInfo ci) {
         if (this instanceof RecipeBookAwareButtonScreen buttonScreen) {
             buttonScreen.quickstacknearby$updateButtonPositionsFromRecipeBookRender();

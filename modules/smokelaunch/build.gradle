@@ -86,6 +86,8 @@ tasks.withType(JavaExec).configureEach {
 			args('nogui')
 		}
 		workingDir smokeWorkingDir
+		environment 'APPDATA', smokeWorkingDir.absolutePath
+		environment 'XDG_DATA_HOME', smokeWorkingDir.absolutePath
 		doFirst {
 			smokeWorkingDir.mkdirs()
 			if (serverLaunch) {
@@ -99,6 +101,7 @@ tasks.withType(JavaExec).configureEach {
 						'max-players=1',
 						'motd=Quick Stack Nearby Smoke Test',
 						'online-mode=false',
+						'server-ip=127.0.0.1',
 						'server-port=0',
 						'simulation-distance=2',
 						'spawn-protection=0',

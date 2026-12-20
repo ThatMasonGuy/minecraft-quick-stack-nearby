@@ -86,8 +86,10 @@ public abstract class QuickStackInventoryScreenMixin implements RecipeBookAwareB
         }
 
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
+        // Switching screens synchronously invokes removed(), which clears the field.
+        Button pressed = quickStackNearby$button;
         ClientScreenCompat.setScreen(client, new QuickStackRulesScreen(screen, client.player));
-        quickStackNearby$clearFocus(client, screen, quickStackNearby$button);
+        quickStackNearby$clearFocus(client, screen, pressed);
         return true;
     }
 

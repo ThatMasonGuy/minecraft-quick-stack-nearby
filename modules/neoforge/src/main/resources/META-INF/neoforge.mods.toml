@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="${loader_range}"
+license="LGPL-3.0-or-later"
+
+[[mods]]
+modId="quickstacknearby"
+version="${version}"
+displayName="Quick Stack Nearby"
+displayURL="https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby"
+logoFile="assets/quick-stack-nearby/icon.jpg"
+authors="Tempest Studios"
+description="Quick stack matching inventory items into nearby containers. Install on both sides for multiplayer."
+
+[[mixins]]
+config="quick-stack-nearby.mixins.json"
+
+[[dependencies.quickstacknearby]]
+modId="neoforge"
+${required}
+versionRange="${neoforge_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.quickstacknearby]]
+modId="minecraft"
+${required}
+versionRange="${minecraft_range}"
+ordering="NONE"
+side="BOTH"
