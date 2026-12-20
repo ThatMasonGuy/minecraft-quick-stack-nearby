@@ -51,9 +51,10 @@ permission checks, configuration paths and serialized formats.
   markers and both sides of every claimed game using the same jar.
 - Fabric support lists contain profile filenames without extensions.
   `profile_id` determines output folders and version suffixes. Keep `26.x`
-  as the default through 26.2 plus 26.3-snapshot-1. Stable 26.3 needs SDL
-  input and 26.4–26.4.1 needs its new GUI and command APIs. Do not revive
-  26.2-pre-3. Use Fabric API's predicate for exact prereleases.
+  as the default. Compile `26.1-26.2` on 26.2 and declare only 26.1,
+  26.1.1, 26.1.2 and 26.2. Keep Minecraft release groups stable-only.
+  Stable 26.3 needs SDL input and 26.4–26.4.1 needs its new GUI and
+  command APIs. Use the same game list on both stores.
 - NeoForge groups use the profile key locally and the `neoforge-` prefix
   in workflows. Keep `release` false for candidates. Check the exact loader
   pin, bytecode, TOML dependencies and the matching report before promotion.

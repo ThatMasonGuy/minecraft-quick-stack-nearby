@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Dropped the 26.3 snapshot from the Fabric build, runtime matrix and
+  store plans. The 26.2 anchor uses an exact four-game dependency.
+  Removed the CurseForge exception and added regression tests for equal
+  store coverage, the compile pins and the stable release set.
+
 - Verified both 0.5.0 store plans for each of the 14 downloaded jars.
   Recorded the 102 successful launches, SHA-512 values, local comparison
   and limits in [the rehearsal record](gradle/verification/0.5.0-dry-run.md).

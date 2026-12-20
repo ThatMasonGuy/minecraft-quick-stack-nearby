@@ -1,6 +1,23 @@
 # TODO
 
-## 0.5.0 rehearsal complete · 2026-12-21
+## Stable Minecraft releases only · 2026-12-21
+
+Replaced the snapshot anchor with 26.2. The `26.x` selection now
+publishes as `26.1-26.2`. One packaged jar passed the client and dedicated
+server checks on 26.1, 26.1.1, 26.1.2 and 26.2. See the [launcher
+records](gradle/smoke-tests.json) for the times and matching SHA-512.
+No NeoForge or gameplay code changed.
+
+The earlier rehearsal is historical. Verify a fresh both-store dry run
+from the branch before updating [draft PR #6](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/pull/6).
+Expect 14 jars, 100 launches and 28 plans with identical game coverage
+per jar. Keep merging, publishing and live edits separate.
+
+## Migration history
+
+The dated entries below record what was known at each step. The newest checkpoint above takes precedence.
+
+### First 0.5.0 rehearsal · 2026-12-21
 
 The [full rehearsal](gradle/verification/0.5.0-dry-run.md) on af6feee
 passed all 102 client and server launches. Downloaded all 14 jars and
@@ -14,10 +31,6 @@ record the main SHA, run URLs and step results. Confirm the CurseForge-only
 run skips the live Modrinth step. The two public listings still say Fabric
 API is required. Review that wording separately for NeoForge. Keep release
 authorization, live listing edits and merging separate.
-
-## Migration history
-
-The dated entries below record what was known at each step. The newest checkpoint above takes precedence.
 
 ### Operating guides and verification · 2026-12-21
 

@@ -139,39 +139,33 @@
         }
       }
     },
-    "26.1-26.3-snapshot-1": {
-      "profile_id": "26.1-26.3-snapshot-1",
+    "26.1-26.2": {
+      "profile_id": "26.1-26.2",
       "source_profile": "26.x",
       "game_versions": {
         "26.1": {
           "status": "pass",
-          "method": "Local selected client and dedicated-server smoke on 2026-06-26",
-          "tested_at": "2026-06-26T00:25:13Z",
-          "notes": "Selected smoke passed for the 0.3.1 26.x release jar with release profile 26.1-26.3-snapshot-1; client emitted QUICKSTACKNEARBY_SMOKE_TEST_PASS and dedicated server emitted QUICKSTACKNEARBY_SERVER_SMOKE_TEST_PASS with selfTestItemsMoved=48."
+          "method": "Local smokeTestSelected for the Fabric 26.x jar built on 26.2",
+          "tested_at": "2026-12-20T22:54:03Z",
+          "notes": "Quick Stack Nearby 0.5.0 passed client screen and dedicated server checks with selfTestItemsMoved=48. SHA-512 766bad6b831e6affdaf77b59d08f1ea07d124352b83b37199dd599a94c10e5337ee22b9cbce3870c88f8b5453c8c8d6ebbcaa5a6fcf813d2d7dc124c45e5b8d9."
         },
         "26.1.1": {
           "status": "pass",
-          "method": "Local selected client and dedicated-server smoke on 2026-06-26",
-          "tested_at": "2026-06-26T00:25:13Z",
-          "notes": "Selected smoke passed for the 0.3.1 26.x release jar with release profile 26.1-26.3-snapshot-1; client emitted QUICKSTACKNEARBY_SMOKE_TEST_PASS and dedicated server emitted QUICKSTACKNEARBY_SERVER_SMOKE_TEST_PASS with selfTestItemsMoved=48."
+          "method": "Local smokeTestSelected for the Fabric 26.x jar built on 26.2",
+          "tested_at": "2026-12-20T22:55:00Z",
+          "notes": "Quick Stack Nearby 0.5.0 passed client screen and dedicated server checks with selfTestItemsMoved=48. SHA-512 766bad6b831e6affdaf77b59d08f1ea07d124352b83b37199dd599a94c10e5337ee22b9cbce3870c88f8b5453c8c8d6ebbcaa5a6fcf813d2d7dc124c45e5b8d9."
         },
         "26.1.2": {
           "status": "pass",
-          "method": "Local selected client and dedicated-server smoke on 2026-06-26",
-          "tested_at": "2026-06-26T00:25:13Z",
-          "notes": "Selected smoke passed for the 0.3.1 26.x release jar with release profile 26.1-26.3-snapshot-1; client emitted QUICKSTACKNEARBY_SMOKE_TEST_PASS and dedicated server emitted QUICKSTACKNEARBY_SERVER_SMOKE_TEST_PASS with selfTestItemsMoved=48."
+          "method": "Local smokeTestSelected for the Fabric 26.x jar built on 26.2",
+          "tested_at": "2026-12-20T22:55:58Z",
+          "notes": "Quick Stack Nearby 0.5.0 passed client screen and dedicated server checks with selfTestItemsMoved=48. SHA-512 766bad6b831e6affdaf77b59d08f1ea07d124352b83b37199dd599a94c10e5337ee22b9cbce3870c88f8b5453c8c8d6ebbcaa5a6fcf813d2d7dc124c45e5b8d9."
         },
         "26.2": {
           "status": "pass",
-          "method": "Local selected client and dedicated-server smoke on 2026-06-26",
-          "tested_at": "2026-06-26T00:25:13Z",
-          "notes": "Selected smoke passed for the 0.3.1 26.x release jar with release profile 26.1-26.3-snapshot-1; client emitted QUICKSTACKNEARBY_SMOKE_TEST_PASS and dedicated server emitted QUICKSTACKNEARBY_SERVER_SMOKE_TEST_PASS with selfTestItemsMoved=48."
-        },
-        "26.3-snapshot-1": {
-          "status": "pass",
-          "method": "Local selected client and dedicated-server smoke on 2026-06-26",
-          "tested_at": "2026-06-26T00:25:13Z",
-          "notes": "Selected smoke passed for the 0.3.1 26.x release jar with release profile 26.1-26.3-snapshot-1; client emitted QUICKSTACKNEARBY_SMOKE_TEST_PASS and dedicated server emitted QUICKSTACKNEARBY_SERVER_SMOKE_TEST_PASS with selfTestItemsMoved=48."
+          "method": "Local smokeTestSelected for the Fabric 26.x jar built on 26.2",
+          "tested_at": "2026-12-20T22:56:55Z",
+          "notes": "Quick Stack Nearby 0.5.0 passed client screen and dedicated server checks with selfTestItemsMoved=48. SHA-512 766bad6b831e6affdaf77b59d08f1ea07d124352b83b37199dd599a94c10e5337ee22b9cbce3870c88f8b5453c8c8d6ebbcaa5a6fcf813d2d7dc124c45e5b8d9."
         }
       }
     },

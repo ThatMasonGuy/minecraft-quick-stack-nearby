@@ -8,7 +8,7 @@ for published versions. Install on both ends of a multiplayer connection.
 Fabric requires Fabric API. NeoForge has no extra mod dependency.
 
 Each row uses one jar per loader. A range includes every stable release
-between its endpoints. The only snapshot is listed explicitly.
+between its endpoints. Both stores use the same stable game versions.
 
 | Minecraft | Fabric profile and anchor | NeoForge profile and anchor | Java |
 | --- | --- | --- | --- |
@@ -16,21 +16,20 @@ between its endpoints. The only snapshot is listed explicitly.
 | 1.20.5 through 1.21.8 | `1.20.5-1.21.8` on 1.21.1 | `1.20.5-1.21.8` on 1.21.1 | 21 |
 | 1.21.9 and 1.21.10 | `1.21.9-1.21.10` on 1.21.9 | `1.21.9-1.21.10` on 1.21.10 | 21 |
 | 1.21.11 | `1.21.11` | `1.21.11` | 21 |
-| 26.1, 26.1.1, 26.1.2, 26.2 | `26.x` on 26.3-snapshot-1, also tested on that snapshot | `26.1-26.2` on 26.1.2 | 25 |
+| 26.1, 26.1.1, 26.1.2, 26.2 | `26.x` on 26.2 | `26.1-26.2` on 26.1.2 | 25 |
 | 26.3 | `26.3` | `26.3` | 25 |
 | 26.4 and 26.4.1 | `26.4-26.4.1` on 26.4 | `26.4-26.4.1` on 26.4 | 25 |
 
-That is 26 stable Fabric games plus one snapshot, 24 stable NeoForge
-games and 102 client and dedicated-server launches across 14 jars.
+That is 26 stable Fabric games, 24 stable NeoForge games and 100
+client and dedicated-server launches across 14 jars.
 There is no NeoForge claim for 1.20 or 1.20.1. Some exact NeoForge
 pins are beta builds, including both 26.4 games. See
 [NeoForge pins](modules/neoforge/profiles.json) and the
 [Fabric profiles](gradle/version-profiles/README.md).
 
-The Fabric `26.x` profile keeps ID `26.1-26.3-snapshot-1`. The
-[CurseForge catalog](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50648540241)
-lacks that snapshot label. Its plan therefore lists only the four stable
-games for that file. Modrinth retains all five. Both use the same bytes.
+The Fabric `26.x` profile publishes as `26.1-26.2`. Its packaged
+metadata lists four exact versions so a prerelease between those games
+and 26.3 cannot satisfy an open version range.
 
 ## Why these boundaries exist
 
@@ -59,9 +58,9 @@ games for that file. Modrinth retains all five. Both use the same bytes.
 
 ## Evidence and limits
 
-The [full 0.5.0 rehearsal](gradle/verification/0.5.0-dry-run.md) passed
-all 102 launches on 14 jars. Both store plans matched the tested SHA-512
-for each group. The earlier candidate failures below are resolved.
+The [first 0.5.0 rehearsal](gradle/verification/0.5.0-dry-run.md)
+predates the new 26.2 anchor. See [the launcher record](gradle/smoke-tests.json)
+for its replacement and four exact runtime checks.
 
 The [0.4.1 release validation](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48728657008)
 preceded this migration. On 2026-12-21 the

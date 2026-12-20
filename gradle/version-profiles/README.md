@@ -32,10 +32,10 @@ stems**.
 
 | Key | Purpose |
 | --- | --- |
-| `profile_id` | Release folder and Modrinth suffix. `26.x` emits `26.1-26.3-snapshot-1`. |
+| `profile_id` | Release folder and Modrinth suffix. `26.x` emits `26.1-26.2`. |
 | `minecraft_version` | Single compile anchor. |
 | `modrinth_game_versions` | Comma-separated exact launcher labels, in release order. |
-| `minecraft_dependency` | Fabric predicate. `exact` expands to an array of equality predicates. Preserve prerelease syntax. |
+| `minecraft_dependency` | Fabric predicate. `exact` expands to an array of equality predicates. |
 | `compat_group` | Selects `src/compat/<group>`. The UI also selects `graphics` or `extractor`. |
 | `java_version`, `loader_version`, `fabric_api_version`, `loom_version` | Java and dependency pins. Use Fabric API matching the selected game. |
 | `unobfuscated_minecraft` | True for 26.x. Earlier games use Mojang mappings and the remapped jar. |
@@ -43,10 +43,10 @@ stems**.
 Each label has an exact runtime file with the right Loom, Loader,
 API and Java pins. A single-game group may be its own runtime file.
 `26.4.properties` and `26.4.1.properties` are smoke inputs for
-`26.4-26.4.1`. For `26.x`, keep 26.1, 26.1.1, 26.1.2, 26.2 and the retained
-26.3-snapshot-1 runtime. 26.2-pre-3 is retired. Use the Minecraft dependency
-from the exact prerelease Fabric API and the Modrinth spelling for
-its public label.
+`26.4-26.4.1`. The default `26.x` jar compiles against stable Minecraft
+26.2 using the pins in `26.2.properties`. Its `exact` dependency accepts
+26.1, 26.1.1, 26.1.2 and 26.2. Keep prereleases out of the supported
+Minecraft lists. Stable 26.3 has its own overlay and jar.
 
 ```powershell
 .\gradlew.bat buildAllMods "-Pminecraft_version_profile=26.4-26.4.1" --no-daemon --console=plain

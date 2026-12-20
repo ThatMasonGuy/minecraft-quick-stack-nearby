@@ -15,7 +15,7 @@ import publish
 class PublishingTest(unittest.TestCase):
     def setUp(self):
         self.config = publish.properties("gradle.properties")
-        self.name = self.config["supported_minecraft_version_profiles"].split(",")[-1]
+        self.name = self.config["minecraft_version_profile"]
         self.selection = publish.profiles(self.config, self.name)
         p = self.selection[self.name]
         self.pid = p["profile_id"]
@@ -232,29 +232,25 @@ class PublishingTest(unittest.TestCase):
         self.assertEqual(request.call_count, 3)
 
     @patch("publish.request")
-    def test_curseforge_catalog_has_no_snapshot_label(self, request):
-        selected = publish.profiles(self.config, "26.x")
-        profile = selected["26.x"]
-        games = profile["modrinth_game_versions"].split(",")
-        stable = ["26.1", "26.1.1", "26.1.2", "26.2"]
-        labels = stable + ["Fabric", "Client", "Server"]
+    def test_default_profile_uses_the_same_stable_games_on_both_stores(self, request):
+        self.assertEqual(self.pid, "26.1-26.2")
+        games = ["26.1", "26.1.1", "26.1.2", "26.2"]
+        labels = games + ["Fabric", "Client", "Server"]
         ids = {name: n for n, name in enumerate(labels, 1)}
         request.return_value = [dict(name=name, id=n, gameVersionTypeID=5) for name, n in ids.items()]
+        jars = self.validated()
         with patch.dict(os.environ, GITHUB_OUTPUT=str(self.root / "out")), contextlib.redirect_stdout(io.StringIO()):
-            publish.preflight(selected, ["curseforge"])
-            data = dict(self.data, game_versions=games)
-            pid = profile["profile_id"]
-            jars = [(pid, data, "sample.jar", self.content)]
+            publish.preflight(self.selection, ["modrinth", "curseforge"])
             with contextlib.chdir(self.root):
                 publish.deliver(self.config, jars, ["modrinth", "curseforge"], ids, False)
-                cf = json.loads(Path(f"release-report/curseforge-{pid}.json").read_text())
-                mr = json.loads(Path(f"release-report/modrinth-{pid}.json").read_text())
-            self.assertEqual(mr["metadata"]["game_versions"], stable + ["26.3-snapshot-1"])
+                cf = json.loads(Path(f"release-report/curseforge-{self.pid}.json").read_text())
+                mr = json.loads(Path(f"release-report/modrinth-{self.pid}.json").read_text())
+            self.assertEqual(mr["metadata"]["game_versions"], games)
+            self.assertTrue(mr["metadata"]["version_number"].endswith("+mc26.1-26.2"))
             self.assertEqual(cf["metadata"]["gameVersions"], list(ids.values()))
-            self.assertNotIn("snapshot", cf["metadata"]["displayName"] + cf["file"])
+            self.assertTrue(cf["file"].endswith("-mc26.1-26.2.jar"))
+            self.assertTrue(cf["metadata"]["displayName"].endswith("(26.1-26.2)"))
             self.assertEqual(mr["sha512"], cf["sha512"])
             request.return_value = request.return_value[1:]
             with self.assertRaisesRegex(ValueError, "Missing"):
-                publish.preflight(selected, ["curseforge"])
-            with self.assertRaisesRegex(ValueError, "Review"):
-                publish.curseforge_target(pid, games + ["26.3"])
+                publish.preflight(self.selection, ["curseforge"])
