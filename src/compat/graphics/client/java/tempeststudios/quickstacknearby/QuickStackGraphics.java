@@ -5,6 +5,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 
 public final class QuickStackGraphics {
+    // InventoryScreen also has an unrelated static extractRenderState in 1.21.11.
+    public static final String SCREEN_RENDER = "render";
+
     private final GuiGraphics graphics;
 
     public QuickStackGraphics(GuiGraphics graphics) {

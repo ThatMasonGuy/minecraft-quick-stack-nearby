@@ -143,7 +143,7 @@ public final class QuickStackService {
             return false;
         }
         for (BlockPos position : positions) {
-            if (!player.mayInteract(level, position)) {
+            if (!ServerPlayerCompat.mayInteract(player, level, position)) {
                 return false;
             }
         }

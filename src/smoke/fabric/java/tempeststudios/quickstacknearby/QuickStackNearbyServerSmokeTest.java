@@ -35,6 +35,12 @@ public final class QuickStackNearbyServerSmokeTest {
             return;
         }
 
+        // Fail at startup if this runtime cannot link its permission adapter.
+        try {
+            Class.forName(ServerPlayerCompat.class.getName());
+        } catch (ClassNotFoundException failure) {
+            throw new IllegalStateException(failure);
+        }
         MoveChecks.SelfTestResult selfTestResult = MoveChecks.runSelfTest();
         if (!selfTestResult.passed()) {
             throw new IllegalStateException("Quick stack move self-test failed: " + selfTestResult.result());

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Selected the correct inventory render callback by graphics API and
+  linked the actual player permission method across the Level to ServerLevel
+  descriptor change. Retained checks on both halves of double chests.
+
 - Added a guarded two-store release planner with per-loader workers,
   independent metadata and gameplay log checks, verified artifact recovery,
   exact-byte store plans and bounded parallel push and PR builds. Tested

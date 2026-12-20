@@ -78,3 +78,21 @@ observed slot counts 2, 7, 5 and 9 and both server logs confirmed 22 dirt.
 After separating the probes the 1.20.5-1.21.8 candidate passed the same
 two connected sessions on 1.21.1. See connected-nmj1p5hg for SHA-256
 d6684a70e1567471bac73e688ca58534ddf4de0d0764223b20551efb95d894e5.
+
+## Runtime corrections, 2026-12-21
+
+[Candidate run 50647322004](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50647322004)
+showed why startup alone was insufficient. All eleven middle-range clients
+loaded, but seven real server transfers failed. Entity.mayInteract changed
+from Level to ServerLevel in 1.21.2. The 1.21.1 adapter now looks up the
+virtual method once, using Mojang or intermediary method_36971. A missing
+method fails closed. Keep the original container, lock and per-position
+checks. The 1.21.6 covariant player level return is handled via Entity.
+Focused tests in smoke-kztj78hy passed on 1.20.5, 1.21.2 and 1.21.8 with
+SHA-256 5a5541d52ec05a37e390435c51464503f8b6313208430e6676bba2e6fac5316c.
+
+[1.21.11 retry](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50647603344)
+showed that an extra static entity rendering helper also matched the
+old mixin selector. Select render for 1.x and extractRenderState for
+26.x. The 1.21.11 installed client and server passed in smoke-cp1oor5i
+with SHA-256 ee3b24be41eb70386e5ba86504077a77c8914078bcecabb527bf6a4f5a7d57dc.

@@ -17,6 +17,7 @@ import tempeststudios.quickstacknearby.ClientScreenCompat;
 import tempeststudios.quickstacknearby.QuickStackIconButton;
 import tempeststudios.quickstacknearby.QuickStackRulesScreen;
 import tempeststudios.quickstacknearby.QuickStackRulesButtonScreen;
+import tempeststudios.quickstacknearby.QuickStackGraphics;
 import tempeststudios.quickstacknearby.RecipeBookAwareButtonScreen;
 
 @Mixin(AbstractContainerScreen.class)
@@ -64,7 +65,7 @@ public abstract class QuickStackInventoryScreenMixin implements RecipeBookAwareB
         quickStackNearby$button = button;
     }
 
-    @Inject(method = {"render", "extractRenderState"}, at = @At("HEAD"), require = 0)
+    @Inject(method = QuickStackGraphics.SCREEN_RENDER, at = @At("HEAD"), require = 0)
     private void quickStackNearby$onRender(CallbackInfo ci) {
         quickStackNearby$updateButtonPosition();
     }

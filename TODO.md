@@ -1,5 +1,17 @@
 # TODO
 
+## Runtime corrections · 2026-12-21
+
+Candidate run 50647322004 showed a NoSuchMethodError at the server's
+access check on 1.21.2 through 1.21.8. 50647603344 reproduced a client
+mixin failure on 1.21.11 after an initial Maven HTTP 429. Both errors have
+focused local passes. All 11 Fabric validation builds passed. See
+gradle/neoforge-porting.md. Verify all 22 checks
+for the middle group under build/neo-matrix/smoke-etawntub and the Fabric
+matrix before promotion. Release preflight 50648540241 correctly refused
+a missing CurseForge label for 26.3-snapshot-1. Keep that runtime on Fabric
+and Modrinth, and plan the four stable versions on CurseForge.
+
 ## Guarded two-store planner · 2026-12-21
 
 All 52 offline tests and actionlint passed. The Fabric 26.3 local
