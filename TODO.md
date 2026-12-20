@@ -1,5 +1,15 @@
 # TODO
 
+## Seven jars per loader · 2026-12-21
+
+Promoted seven groups on each loader after checking the candidate
+artifacts and runtime logs. The two new Fabric groups passed in jobs
+156280836547 and 156280836612. Five NeoForge groups passed there. The
+two corrected candidates passed locally, including all 22 checks on one
+1.20.5-1.21.8 jar. Removed two duplicate overlays and three old profile
+files. See COMPATIBILITY.md for the matrix. Next rehearse both stores from
+this commit, inspect all 28 plans and retain the run evidence. No uploads.
+
 ## Plugin download reliability · 2026-12-21
 
 GitHub jobs 156280836571 and 156284634450 received Maven Central 429s

@@ -88,7 +88,8 @@ from Level to ServerLevel in 1.21.2. The 1.21.1 adapter now looks up the
 virtual method once, using Mojang or intermediary method_36971. A missing
 method fails closed. Keep the original container, lock and per-position
 checks. The 1.21.6 covariant player level return is handled via Entity.
-Focused tests in smoke-kztj78hy passed on 1.20.5, 1.21.2 and 1.21.8 with
+The focused tests in smoke-kztj78hy passed on 1.20.5, 1.21.2 and 1.21.8.
+The full installed matrix then passed all 22 checks in smoke-etawntub with
 SHA-256 5a5541d52ec05a37e390435c51464503f8b6313208430e6676bba2e6fac5316c.
 
 [1.21.11 retry](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50647603344)

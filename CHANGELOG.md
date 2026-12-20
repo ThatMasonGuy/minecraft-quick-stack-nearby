@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Prepared 0.5.0 with seven jars per loader through 26.4.1. Consolidated
+  1.20.5 through 1.21.8, removed superseded Fabric groups, retained the
+  26.x snapshot and added an independent runtime coverage regression test.
+
 - Preferred the existing NeoForge mirror for the plugin's Gson dependency
   after repeated rate limits on the Gradle Plugin Portal redirect.
 
