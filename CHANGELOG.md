@@ -7,8 +7,9 @@
 - Released 0.5.0 for Fabric and NeoForge. See the
   [player notes](gradle/release-notes/0.5.0.md) and
   [file IDs and hashes](gradle/verification/0.5.0-release.md).
-  Verified all 28 downloads against the tested jars. Updated the Modrinth
-  installation note and submitted the same change to CurseForge.
+  Verified all 28 downloads against the tested jars and confirmed all
+  14 files on each public listing. Updated both installation notes and
+  [verified the summaries and descriptions](gradle/modrinth-project-pages.md#live-update-record).
 
 - Merged PR #6 and verified both hosted listing checks on main.
   Clarified the Fabric API dependency in the installation text for 0.5.0

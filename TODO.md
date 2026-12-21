@@ -8,14 +8,12 @@ shipped from `4896be7a7ab40e3d3765571ba7c16bebc68598f6`.
 and returned 14 file IDs per store. The [release record](gradle/verification/0.5.0-release.md)
 links each file to its validation job and SHA-512.
 
-All 28 store downloads matched the tested jars. Modrinth lists every
-version and matches the shared copy. Both summaries match. The public
-CurseForge feed still showed the previous files and description at 12:18
-Brisbane time. Confirm the 14 file IDs and rendered description with
-read-only checks. Do not repeat uploads or the description submission.
+Both public file lists contain all 14 releases and all 28 downloads
+matched the tested jars. The [final read-only check](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50720104877)
+and both local commands verified the summaries and descriptions. See
+the [listing record](gradle/modrinth-project-pages.md#live-update-record)
+for the delayed CurseForge readback. Release verification is complete.
 
-Check the [listing record](gradle/modrinth-project-pages.md#live-update-record)
-before any follow-up.
 Keep `v0.5.0` on the upload commit. For a future version, start with
 [the compatibility playbook](gradle/compatibility-release-playbook.md)
 and [the release checklist](gradle/modrinth-publishing.md#keep-release-files-in-sync).

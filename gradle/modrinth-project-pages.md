@@ -131,9 +131,11 @@ gh run view <run-id> --log
   a different short summary still produces a failed CurseForge check.
   Record the date, commit, run URL and result under Live Update Record.
 - After a timeout, rejection or stale read, check the live state before
-  doing anything else. Allow for moderation and up to an hour of
-  [CFWidget caching](https://cfwidget.com/). Repeat the check with
-  `apply=false` or use a direct read key. Never replay a write to verify it.
+  doing anything else. [CFWidget](https://cfwidget.com/) can cache a
+  response for an hour. Public visibility can take longer, as the
+  [0.5.0 record](#live-update-record) shows. Allow for moderation.
+  Recheck with `apply=false` or a direct read key. Never replay a write
+  to verify it.
   Resolve any remaining drift before a new authorized dispatch for just
   the affected store.
 
@@ -216,6 +218,16 @@ Is your Minecraft version missing, or is there a feature you’d like to see?
 
 ## Live Update Record
 
+- 2026-12-21 at 13:17 Brisbane time. The [final read-only check](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50720104877)
+  passed on `6bb899c0a1593eeba75b7c11a0c6a33babdb96ea` with
+  `destination=both` and `apply=false`. The 24 offline tests passed,
+  the write guard was skipped and both store steps passed. Both local
+  commands also matched the summaries, Modrinth Markdown and rendered
+  CurseForge description, including the two gallery previews. The public
+  file lists contained all [14 releases per store](verification/0.5.0-release.md#files-on-both-stores).
+  The CurseForge update was visible about 96 minutes after submission.
+  No second write was needed.
+
 - 2026-12-21 Brisbane. The [authorized sync](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50709062848)
   used `destination=both` and `apply=true` on
   `4896be7a7ab40e3d3765571ba7c16bebc68598f6`. Both summaries matched
@@ -227,8 +239,9 @@ Is your Minecraft version missing, or is there a feature you’d like to see?
 - The [12:18 read-only check](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50713281808)
   at the same commit skipped the write guard, passed the Modrinth check
   and still saw the previous CurseForge description. Local checks agreed.
-  Both summaries matched. Recheck with `apply=false`. No repeat submission,
-  short summary edit or gallery replacement was made.
+  The [12:42 read-only check](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50716136159)
+  on `6bb899c` had the same result. Both summaries matched throughout.
+  Neither the short summaries nor the gallery needed edits.
 
 - 2026-12-21 Brisbane. After [PR #6](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/pull/6)
   merged at `5aef677dc3c1af97334a9fa4a802ef461911855c`, the
