@@ -1,6 +1,30 @@
 # TODO
 
-## 0.5.0 release preparation · 2026-12-21
+## 0.5.0 released · 2026-12-21
+
+[Quick Stack Nearby 0.5.0](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/releases/tag/v0.5.0)
+shipped from `4896be7a7ab40e3d3765571ba7c16bebc68598f6`.
+[Publish run 50706728443](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50706728443) passed all 100 launches
+and returned 14 file IDs per store. The [release record](gradle/verification/0.5.0-release.md)
+links each file to its validation job and SHA-512.
+
+All 28 store downloads matched the tested jars. Modrinth lists every
+version and matches the shared copy. Both summaries match. The public
+CurseForge feed still showed the previous files and description at 12:18
+Brisbane time. Confirm the 14 file IDs and rendered description with
+read-only checks. Do not repeat uploads or the description submission.
+
+Check the [listing record](gradle/modrinth-project-pages.md#live-update-record)
+before any follow-up.
+Keep `v0.5.0` on the upload commit. For a future version, start with
+[the compatibility playbook](gradle/compatibility-release-playbook.md)
+and [the release checklist](gradle/modrinth-publishing.md#keep-release-files-in-sync).
+
+## Migration history
+
+The dated entries below record what was known at each step. The newest checkpoint above takes precedence.
+
+### 0.5.0 release preparation · 2026-12-21
 
 [PR #6](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/pull/6)
 merged at 5aef677. The [read-only listing checks](gradle/modrinth-project-pages.md#live-update-record)
@@ -12,10 +36,6 @@ release, and both listing updates. Use the guarded main workflow once,
 check file receipts before any recovery and keep the annotated tag on
 the exact upload source. Verify the descriptions separately and record
 the public readbacks.
-
-## Migration history
-
-The dated entries below record what was known at each step. The newest checkpoint above takes precedence.
 
 ### Stable 0.5.0 release candidate verified · 2026-12-21
 

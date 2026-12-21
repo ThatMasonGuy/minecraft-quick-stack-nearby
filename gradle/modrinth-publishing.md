@@ -5,6 +5,9 @@ Use the manual **Publish Modrinth and CurseForge** workflow in
 The separate [project page guide](modrinth-project-pages.md) owns descriptions
 and the existing PowerShell gallery preview. Neither path uploads a jar.
 
+See the [0.5.0 release record](verification/0.5.0-release.md) for
+the source commit, workflow, validation jobs, store files and SHA-512 values.
+
 ## Release inputs
 
 Use the root `mod_version` and one concise player changelog at

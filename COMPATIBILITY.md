@@ -1,10 +1,10 @@
 # Compatibility
 
-## Prepared release 0.5.0
+## Release 0.5.0
 
-These are the release inputs for this branch. Download only a file listed
-for your exact game and loader. See [store downloads](README.md#downloads)
-for published versions. Install on both ends of a multiplayer connection.
+Choose a [release file](gradle/verification/0.5.0-release.md#files-on-both-stores)
+for your exact Minecraft version and loader. Install it on the server
+and each participating client for multiplayer.
 Fabric requires Fabric API. NeoForge has no extra mod dependency.
 
 Each row uses one jar per loader. A range includes every stable release
@@ -57,8 +57,9 @@ metadata accepts only the four stable games listed in the table.
 
 ## Evidence and limits
 
-The [0.5.0 rehearsal](gradle/verification/0.5.0-dry-run.md) passed all
-100 launches on 14 jars. Each pair of store plans matched the tested
+The [0.5.0 release](gradle/verification/0.5.0-release.md) and
+[rehearsal](gradle/verification/0.5.0-dry-run.md) each passed all
+100 launches on 14 jars. Both store plans for each jar matched its
 SHA-512 and included the same Minecraft versions.
 
 The [0.4.1 release validation](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/48728657008)

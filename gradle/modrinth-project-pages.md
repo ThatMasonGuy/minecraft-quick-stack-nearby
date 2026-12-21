@@ -216,6 +216,20 @@ Is your Minecraft version missing, or is there a feature you’d like to see?
 
 ## Live Update Record
 
+- 2026-12-21 Brisbane. The [authorized sync](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50709062848)
+  used `destination=both` and `apply=true` on
+  `4896be7a7ab40e3d3765571ba7c16bebc68598f6`. Both summaries matched
+  before the edit. The only change was the loader-specific installation note.
+  The 24 offline tests and main guard passed. Modrinth updated its body
+  and verified the exact Markdown. CurseForge accepted one description
+  submission. Its immediate public read still returned the previous
+  text, so the workflow failed verification.
+- The [12:18 read-only check](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50713281808)
+  at the same commit skipped the write guard, passed the Modrinth check
+  and still saw the previous CurseForge description. Local checks agreed.
+  Both summaries matched. Recheck with `apply=false`. No repeat submission,
+  short summary edit or gallery replacement was made.
+
 - 2026-12-21 Brisbane. After [PR #6](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/pull/6)
   merged at `5aef677dc3c1af97334a9fa4a802ef461911855c`, the
   [both-store check](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50706494998)
@@ -231,9 +245,6 @@ Is your Minecraft version missing, or is there a feature you’d like to see?
 - 2026-12-21 Brisbane. Local read-only checks matched Modrinth and CFWidget
   including both gallery previews. Original source fields compared equal
   before and after the guide change. Direct Core API reads and write paths used mocks.
-  After merge run both read-only dispatches above on main and record the
-  workflow URLs, commit and step conclusions here. Confirm the CurseForge-only
-  run skips the live Modrinth step.
 
 
 - 2026-06-19: Authenticated Modrinth readback confirmed project id `5Hu4HCfZ`,

@@ -11,11 +11,11 @@ A completely empty chest stays empty.
 [CurseForge](https://www.curseforge.com/minecraft/mc-mods/quick-stack-nearby/files) ·
 [Compatibility and test evidence](COMPATIBILITY.md)
 
-**0.5.0 is in preparation.** The published 0.4.1 files use Fabric.
-This branch adds NeoForge and extends both loaders through Minecraft
-Java 26.4.1. Choose one file for your exact game and loader once available.
+[Quick Stack Nearby 0.5.0](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/releases/tag/v0.5.0)
+supports Fabric and NeoForge through Minecraft Java 26.4.1. Choose one
+file for your Minecraft version and loader.
 
-| Loader | Prepared stable games | Also install |
+| Loader | Stable Minecraft versions | Also install |
 | --- | --- | --- |
 | Fabric | 1.20 through 26.4.1 | Fabric API for your Minecraft version |
 | NeoForge | 1.20.2 through 26.4.1 | No extra mod required |

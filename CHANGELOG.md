@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.5.0 · 2026-12-21
+
+- Released 0.5.0 for Fabric and NeoForge. See the
+  [player notes](gradle/release-notes/0.5.0.md) and
+  [file IDs and hashes](gradle/verification/0.5.0-release.md).
+  Verified all 28 downloads against the tested jars. Updated the Modrinth
+  installation note and submitted the same change to CurseForge.
+
 - Merged PR #6 and verified both hosted listing checks on main.
   Clarified the Fabric API dependency in the installation text for 0.5.0
   while preserving both summaries and gallery references.
@@ -29,14 +37,14 @@
 
 - Prepared 0.5.0 with seven jars per loader through 26.4.1. Consolidated
   1.20.5 through 1.21.8, removed superseded Fabric groups, retained the
-  26.x snapshot and added an independent runtime coverage regression test.
+  26.x snapshot during early testing and added a coverage regression test.
 
 - Preferred the existing NeoForge mirror for the plugin's Gson dependency
   after repeated rate limits on the Gradle Plugin Portal redirect.
 
-- Restricted the CurseForge 26.x plan to the four available stable
-  labels after the upload catalog rejected the snapshot. Retained the
-  snapshot in the Modrinth plan and launcher matrix.
+- The first rehearsal restricted the CurseForge 26.x plan to four stable
+  labels after the catalog rejected the snapshot. The final release uses
+  those four games on both stores.
 
 - Selected the correct inventory render callback by graphics API and
   linked the actual player permission method across the Level to ServerLevel
@@ -54,11 +62,13 @@
 - Added exact Fabric candidates, seven installed NeoForge candidate ranges,
   dual legacy networking, a shared graphics adapter outside Minecraft's
   module and a read-only mixed-loader candidate workflow. No new release
-  profiles enabled yet.
+  profiles were enabled at that stage.
 
 - Share Quick Stack logic between Loom and an independent ModDevGradle 1.21.1 candidate. Add isolated inventory, transfer and reconnect tests. Fix the missing recipe-book target and hold the pressed widget across screen removal.
 
 - Add independent Modrinth and CurseForge checks with guarded updates, gallery resolution and offline request tests. Preserve existing page fields and the gallery workflow.
+
+## Earlier development
 
 - Replace redundant version and download footers in Modrinth descriptions with a GitHub issue link for missing versions and feature requests.
 
