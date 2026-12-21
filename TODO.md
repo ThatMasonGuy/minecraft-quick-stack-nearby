@@ -1,6 +1,23 @@
 # TODO
 
-## Stable 0.5.0 release candidate verified · 2026-12-21
+## 0.5.0 release preparation · 2026-12-21
+
+[PR #6](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/pull/6)
+merged at 5aef677. The [read-only listing checks](gradle/modrinth-project-pages.md#live-update-record)
+passed on that commit. The shared installation note now distinguishes the
+two loaders. Both short summaries already match.
+
+The owner authorized the 0.5.0 release to both stores, GitHub tag and
+release, and both listing updates. Use the guarded main workflow once,
+check file receipts before any recovery and keep the annotated tag on
+the exact upload source. Verify the descriptions separately and record
+the public readbacks.
+
+## Migration history
+
+The dated entries below record what was known at each step. The newest checkpoint above takes precedence.
+
+### Stable 0.5.0 release candidate verified · 2026-12-21
 
 [Draft PR #6](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/pull/6) includes the stable-only
 [rehearsal](gradle/verification/0.5.0-dry-run.md) at 895af32. All 100 launches passed and all
@@ -18,10 +35,6 @@ Clarify that only Fabric needs Fabric API in the installation text. Keep
 files and release records in sync with GitHub via Git and `gh`. Use the
 CLI for listing changes except for the CurseForge short summary, which
 can use the browser if it needs changing.
-
-## Migration history
-
-The dated entries below record what was known at each step. The newest checkpoint above takes precedence.
 
 ### Stable Minecraft releases only · 2026-12-21
 

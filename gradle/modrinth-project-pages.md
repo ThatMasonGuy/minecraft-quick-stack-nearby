@@ -54,11 +54,9 @@ and reviewed. Local commands include uncommitted edits.
 ### Release checklist
 
 Use Git and `gh` to keep this file and the [release records](modrinth-publishing.md#keep-release-files-in-sync)
-in sync with GitHub. For the NeoForge release, replace the blanket
-Fabric API requirement in the installation section with wording such as
-“On Fabric, install Fabric API too. NeoForge needs no additional mod.”
-Check the text against the release files and commit it for review
-before any live change.
+in sync with GitHub. Check the installation text against the files
+and dependencies for each loader. Commit the copy for review before any
+live change.
 
 Use the CLI for both descriptions and the Modrinth summary. The only
 browser exception is an authorized change to the CurseForge short summary.
@@ -209,7 +207,7 @@ runs the common mod logic in the same process.
 
 Hotbar, armor, offhand, and carried shulker contents are intentionally left alone.
 
-Fabric API is required.
+Choose the file for your Minecraft version and loader. On Fabric, install Fabric API too. NeoForge needs no additional mod.
 
 ## Feedback and feature requests
 
@@ -217,6 +215,14 @@ Is your Minecraft version missing, or is there a feature you’d like to see?
 [Open a GitHub issue](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/issues/new). Include the mod name and Minecraft version so I can look into it.
 
 ## Live Update Record
+
+- 2026-12-21 Brisbane. After [PR #6](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/pull/6)
+  merged at `5aef677dc3c1af97334a9fa4a802ef461911855c`, the
+  [both-store check](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50706494998)
+  passed both public reads. The [CurseForge-only check](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/actions/runs/50706498858)
+  passed its live read and skipped the Modrinth step. Each ran 24 offline
+  tests and skipped the write guard with `apply=false`. These checks used
+  the original installation text before the 0.5.0 update.
 
 - 2026-12-21 Brisbane. After updating the release checklist, the two public
   read checks matched again. The parsed summary and description were

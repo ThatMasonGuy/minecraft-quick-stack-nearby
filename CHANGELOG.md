@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Merged PR #6 and verified both hosted listing checks on main.
+  Clarified the Fabric API dependency in the installation text for 0.5.0
+  while preserving both summaries and gallery references.
+
 - Verified 100 launches and the 28 matching stable-only store plans in the
   [new 0.5.0 rehearsal](gradle/verification/0.5.0-dry-run.md). Added the
   CLI release checklist and the CurseForge short summary exception.
