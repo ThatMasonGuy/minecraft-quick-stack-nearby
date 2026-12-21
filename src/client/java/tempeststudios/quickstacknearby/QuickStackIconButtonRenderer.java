@@ -1,6 +1,5 @@
 package tempeststudios.quickstacknearby;
 
-import net.minecraft.client.gui.GuiGraphics;
 
 final class QuickStackIconButtonRenderer {
     static final int SIZE = 12;
@@ -11,12 +10,12 @@ final class QuickStackIconButtonRenderer {
     private QuickStackIconButtonRenderer() {
     }
 
-    static void render(GuiGraphics guiGraphics, int x, int y, boolean hovered) {
+    static void render(QuickStackGraphics guiGraphics, int x, int y, boolean hovered) {
         drawBeveledBackground(guiGraphics, x, y, SIZE, SIZE, hovered);
         drawQuickStackIcon(guiGraphics, x, y, hovered);
     }
 
-    private static void drawBeveledBackground(GuiGraphics guiGraphics, int x, int y, int width, int height, boolean hovered) {
+    private static void drawBeveledBackground(QuickStackGraphics guiGraphics, int x, int y, int width, int height, boolean hovered) {
         fill(guiGraphics, x + 2, y, x + width - 2, y + 1, 0xFF000000);
         fill(guiGraphics, x + 2, y + height - 1, x + width - 2, y + height, 0xFF000000);
         fill(guiGraphics, x, y + 2, x + 1, y + height - 2, 0xFF000000);
@@ -35,7 +34,7 @@ final class QuickStackIconButtonRenderer {
         fill(guiGraphics, x + width - 2, y + 2, x + width - 1, y + height - 2, 0xFF555555);
     }
 
-    private static void drawQuickStackIcon(GuiGraphics guiGraphics, int x, int y, boolean hovered) {
+    private static void drawQuickStackIcon(QuickStackGraphics guiGraphics, int x, int y, boolean hovered) {
         int color = hovered ? ICON_HOVER_COLOR : ICON_COLOR;
 
         // Downward arrow
@@ -49,7 +48,7 @@ final class QuickStackIconButtonRenderer {
         fill(guiGraphics, x + 3, y + 8, x + 9, y + 9, color); // bottom
     }
 
-    private static void fill(GuiGraphics guiGraphics, int left, int top, int right, int bottom, int color) {
+    private static void fill(QuickStackGraphics guiGraphics, int left, int top, int right, int bottom, int color) {
         guiGraphics.fill(left, top, right, bottom, color);
     }
 }

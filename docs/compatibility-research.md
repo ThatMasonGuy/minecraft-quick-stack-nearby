@@ -1,5 +1,9 @@
 # Compatibility Research
 
+This is the original June 2026 investigation. The [current matrix](../COMPATIBILITY.md)
+and [profile guide](../gradle/version-profiles/README.md) supersede its open
+questions, proposed group names and implementation sequence.
+
 Research date: 2026-06-19.
 
 Baseline: `4bedcd1 Implement quick stack for 1.21.11`.

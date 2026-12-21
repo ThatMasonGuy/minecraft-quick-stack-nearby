@@ -1,7 +1,6 @@
 package tempeststudios.quickstacknearby;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 
@@ -15,16 +14,14 @@ final class QuickStackHotkey {
     private QuickStackHotkey() {
     }
 
-    static void register() {
-        if (quickStackKey != null) {
-            return;
+    static KeyMapping create() {
+        if (quickStackKey == null) {
+            quickStackKey = QuickStackKeyBindingCompat.createKeyMapping(QUICK_STACK_KEY, InputConstants.KEY_B);
         }
-
-        quickStackKey = QuickStackKeyBindingCompat.register(QUICK_STACK_KEY, InputConstants.KEY_B);
-        ClientTickEvents.END_CLIENT_TICK.register(QuickStackHotkey::tick);
+        return quickStackKey;
     }
 
-    private static void tick(Minecraft client) {
+    static void tick(Minecraft client) {
         if (!canQuickStack(client)) {
             clearQueuedKeypresses();
             repeatCooldownTicks = 0;

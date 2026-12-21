@@ -1,0 +1,24 @@
+// Optional headless diagnostic. Kept off the normal build and release path.
+gradle.projectsEvaluated {
+    def root = gradle.rootProject
+    def game = root.minecraft_version
+    if (!(game in ['26.3', '26.4', '26.4.1'])) {
+        throw new GradleException('Select a 26.3, 26.4 or 26.4.1 runtime for this diagnostic.')
+    }
+    def sets = root.sourceSets
+    def runtime = (sets.client.runtimeClasspath - sets.client.output - sets.main.output) +
+            root.files(root.tasks.named('jar'), root.tasks.named('compileSmokeProbe'))
+    def probe = root.tasks.register('compileDirectProbe', JavaCompile) {
+        source root.file('scripts/QuickStackDirectProbe.java')
+        classpath = runtime
+        destinationDirectory = root.layout.buildDirectory.dir('classes/directProbe')
+    }
+    root.tasks.register('directProbe', JavaExec) {
+        group = 'verification'
+        classpath = runtime + root.files(probe)
+        mainClass = 'QuickStackDirectProbe'
+        workingDir = root.layout.buildDirectory.dir('direct-probe').get().asFile
+        doFirst { workingDir.mkdirs() }
+        if (game == '26.3') args '--button-probe'
+    }
+}

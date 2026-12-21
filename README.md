@@ -1,51 +1,43 @@
 # Quick Stack Nearby
 
-A Fabric mod for Terraria-style "quick stack to nearby chests" in Minecraft.
-
-The intended final shape is client and server together for multiplayer, and a
-single client install for offline singleplayer where the integrated server runs
-the server-side logic in the same process.
+Press **B** to put matching items from your main inventory into nearby
+containers. Hold the key to repeat, or click the button in your survival
+inventory. A chest with cobblestone can receive more cobblestone.
+A completely empty chest stays empty.
 
 ## Downloads
 
-- **Quick Stack Nearby:** [Modrinth](https://modrinth.com/mod/quick-stack-nearby/versions) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/quick-stack-nearby/files)
+[Modrinth](https://modrinth.com/mod/quick-stack-nearby/versions) ·
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/quick-stack-nearby/files) ·
+[Compatibility and test evidence](COMPATIBILITY.md)
 
-Choose the Fabric file for your exact Minecraft Java Edition version. Stable `26.3` and `26.4` are supported.
+**0.5.0 is in preparation.** The published 0.4.1 files use Fabric.
+This branch adds NeoForge and extends both loaders through Minecraft
+Java 26.4.1. Choose one file for your exact game and loader once available.
 
-## Intent
+| Loader | Prepared stable games | Also install |
+| --- | --- | --- |
+| Fabric | 1.20 through 26.4.1 | Fabric API for your Minecraft version |
+| NeoForge | 1.20.2 through 26.4.1 | No extra mod required |
 
-- Add an unload button to the player inventory UI.
-- Move matching items from the player inventory, and eventually supported
-  carried storage such as shulker boxes, into nearby containers that already
-  hold those item types.
-- Keep the authoritative item movement on the server.
-- Use Inventory Mods button-slot registration when an Inv+ suite mod is
-  installed.
-- Fall back to a local copy of the Inventory Mods button implementation when
-  the slot API is unavailable.
+For multiplayer install the matching file on the server and each
+participating client. In singleplayer install it once in the client.
+The integrated server handles item movement. Inventory Sort, Inventory
+Search and Inventory Catalogue are optional. The mod uses the Inv+ slot
+API when available and has its own button placement otherwise.
 
-## Current State
+## What moves
 
-Release builds are available for stable Minecraft `26.3` and `26.4`, as well
-as older versions. The survival inventory
-button sends a server-authoritative request that scans nearby containers and
-moves matching main-inventory stacks into containers that already hold those
-item types. The same quick-stack request can also be triggered from a
-`B`-by-default keybind while no UI screen is open; holding the key repeats the
-request.
+- Containers must be loaded, accessible, within range and already hold the
+  matching item and components. Nearby containers get priority. The server
+  fills partial stacks and then empty slots in eligible containers.
+- Right-click the button to lock a slot or choose how many items to keep.
+  The hotbar, armor, offhand and items inside carried shulker boxes stay put.
+- You can rebind **B** in Controls. Key repeats run while no screen is open.
 
-Right-clicking the quick-stack button opens a player-inventory rule screen.
-Main-inventory slots can be locked from unloading or assigned a keep count that
-leaves that many items behind when quick stacking. Rules are saved under the
-shared TempestStudios app-data folder and scoped by singleplayer instance/world
-or multiplayer server/account.
+## Commands and saved settings
 
-Hotbar, armor, offhand, and carried shulker contents are intentionally left
-alone for this release.
-
-## Commands
-
-Ops can inspect or change the nearby-container scan range:
+Operators can use `/qsn` as an alias for `/quickstacknearby`.
 
 ```text
 /quickstacknearby range
@@ -53,27 +45,43 @@ Ops can inspect or change the nearby-container scan range:
 /quickstacknearby reload
 ```
 
-`/qsn` is available as a shorter alias. Range settings are persisted in the
-shared TempestStudios app-data folder.
+The default scan extends 8 blocks horizontally and 4 vertically.
+The accepted radii are 0–32 and 0–16 respectively. Existing
+`server_config.json` and `quick_stack_rules.json` retain their paths
+and format. Client rules are scoped by singleplayer instance and world or
+by multiplayer server and account.
 
-Supported Minecraft version profiles and exact runtime evidence are documented
-in `COMPATIBILITY.md` and `gradle/version-profiles/README.md`.
-
-The default local test build targets the supported `26.x` profile. Focused
-launcher tests use that 26.x jar against exact runtime `26.1.2`.
+| Platform | Data directory |
+| --- | --- |
+| Windows | `%APPDATA%\TempestStudios\QuickStackNearby` |
+| macOS | `$HOME/Library/Application Support/TempestStudios/QuickStackNearby` |
+| Linux | `$XDG_DATA_HOME/tempest-studios/quick-stack-nearby`, defaulting to `$HOME/.local/share/tempest-studios/quick-stack-nearby` |
 
 ## Build
 
+Run the wrapper from the repository root with Java 25 and expose the
+[17, 21 and 25 toolchains](gradle/version-profiles/README.md). Python
+3.11 or newer runs the automation with the standard library.
+
 ```powershell
 .\gradlew.bat buildAllMods --no-daemon --console=plain
-.\gradlew.bat buildAllVersions --no-daemon --console=plain
-.\gradlew.bat printVersionProfile --no-daemon --console=plain
+.\gradlew.bat buildAllVersions verifySmokeTestMatrix --no-daemon --console=plain
+.\gradlew.bat -p modules/neoforge build installedTestJar "-Pneo_profile=1.20.5-1.21.8" --no-daemon --console=plain
+python -B -m unittest discover -s scripts
 ```
 
-Targeted local test build example:
+The first command builds the default Fabric `26.x` jar. The second builds
+all supported Fabric groups. The third builds a NeoForge candidate and its
+separate checks. See [launcher tests](gradle/smoke-tests.md) and
+[connected multiplayer](gradle/neoforge-porting.md) for gameplay checks.
+
+## Store descriptions
+
+Check the [shared listing source](gradle/modrinth-project-pages.md#sync-the-listings)
+without author tokens. File publishing follows the separate
+[two-store workflow](gradle/modrinth-publishing.md).
 
 ```powershell
-.\gradlew.bat buildAllMods "-Pminecraft_version_profile=26.x" --no-daemon --console=plain
+python -B scripts/sync_modrinth_page.py
+python -B scripts/sync_curseforge_page.py
 ```
-
-Publishing targets only profiles whose exact runtime matrix has smoke evidence.

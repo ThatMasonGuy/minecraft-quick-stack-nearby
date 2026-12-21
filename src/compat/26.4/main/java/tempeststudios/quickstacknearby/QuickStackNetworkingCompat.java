@@ -11,10 +11,7 @@ final class QuickStackNetworkingCompat {
         PayloadTypeRegistry.serverboundPlay().register(QuickStackModernPayloadCompat.TYPE, QuickStackModernPayloadCompat.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(
                 QuickStackModernPayloadCompat.TYPE,
-                (payload, context) -> QuickStackService.quickStack(
-                        context.player(),
-                        QuickStackMoveEngine.SourceRules.fromPayloadRules(payload.request().slotRules())
-                )
+                (payload, context) -> QuickStackService.handleRequest(context.player(), payload.request())
         );
     }
 }

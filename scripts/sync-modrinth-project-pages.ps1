@@ -99,7 +99,7 @@ function Read-ProjectMetadata([string]$Section) {
 
 function Read-PageSections {
     $path = Join-Path $repoRoot 'gradle/modrinth-project-pages.md'
-    $markdown = Get-Content -LiteralPath $path -Raw
+    $markdown = Get-Content -LiteralPath $path -Raw -Encoding UTF8
     $sections = @{}
 
     for ($i = 0; $i -lt $projects.Count; $i++) {
@@ -117,20 +117,17 @@ function Read-PageSections {
         }
 
         $section = $match.Groups['section'].Value
-        $summaryMatch = [regex]::Match($section, '(?s)- Summary:\s*\r?\n\r?\n(?<summary>.*?)(?=\r?\n\r?\n### Description Markdown)')
-        if (-not $summaryMatch.Success) {
-            throw "Could not find summary in '$($project.Section)'."
-        }
-
-        $bodyMatch = [regex]::Match($section, '(?s)```markdown\r?\n(?<body>.*?)\r?\n```')
-        if (-not $bodyMatch.Success) {
-            throw "Could not find description markdown fence in '$($project.Section)'."
+        $parts = [regex]::Split($section, '(?m)^## (Summary|Description|Live Update Record)[ \t]*\r?$')
+        if ($parts.Count -ne 7 -or $parts[1] -cne 'Summary' -or $parts[3] -cne 'Description' -or
+                $parts[5] -cne 'Live Update Record' -or !$parts[2].Trim() -or !$parts[4].Trim() -or
+                $parts[2].Trim().Length -gt 256 -or $parts[2].Trim().Contains([char]10)) {
+            throw "Invalid listing sections in '$($project.Section)'."
         }
 
         $sections[$project.GalleryDir] = @{
-            Summary = $summaryMatch.Groups['summary'].Value.Trim()
-            Body = $bodyMatch.Groups['body'].Value.Trim()
-            Metadata = Read-ProjectMetadata -Section $section
+            Summary = $parts[2].Trim()
+            Body = $parts[4].Trim()
+            Metadata = Read-ProjectMetadata -Section $parts[0]
         }
     }
 
@@ -139,7 +136,7 @@ function Read-PageSections {
 
 function Read-GalleryMetadata {
     $path = Join-Path $repoRoot 'gallery/metadata.json'
-    return Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
+    return Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json
 }
 
 function Resolve-RepoPath([string]$Path) {

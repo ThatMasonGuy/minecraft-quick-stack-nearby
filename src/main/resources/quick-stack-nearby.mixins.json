@@ -1,10 +1,11 @@
 {
   "required": true,
+  "minVersion": "0.8",
   "package": "tempeststudios.quickstacknearby.mixin",
   "compatibilityLevel": "${mixin_compatibility_level}",
   "client": [
     "AbstractContainerScreenAccessor",
-    "AbstractRecipeBookScreenMixin",
+    "InventoryRecipeBookMixin",
     "QuickStackInventoryScreenMixin",
     "QuickStackInventoryMouseClickedMixin",
     "ScreenAccessor"

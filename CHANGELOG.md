@@ -2,6 +2,60 @@
 
 ## Unreleased
 
+- Verified 100 launches and the 28 matching stable-only store plans in the
+  [new 0.5.0 rehearsal](gradle/verification/0.5.0-dry-run.md). Added the
+  CLI release checklist and the CurseForge short summary exception.
+
+- Dropped the 26.3 snapshot from the Fabric build, runtime matrix and
+  store plans. The 26.2 anchor uses an exact four-game dependency.
+  Removed the CurseForge exception and added regression tests for equal
+  store coverage, the compile pins and the stable release set.
+
+- Verified both 0.5.0 store plans for each of the 14 downloaded jars.
+  Recorded the 102 successful launches, SHA-512 values, local comparison
+  and limits in [the first rehearsal record](https://github.com/ThatMasonGuy/minecraft-quick-stack-nearby/blob/a10844a498afe5a6ea886f31361be3029928e805/gradle/verification/0.5.0-dry-run.md).
+
+- Replaced stale split-mod and Fabric-only instructions with the player
+  installation guide, toolchain setup, candidate promotion, launcher and
+  connected checks, operating playbook and release recovery references.
+
+- Reconnected the standalone diagnostic to the separate move checks.
+  Added an opt-in Gradle init script for headless diagnostics and a release
+  mode for the connected test. Neither changes the shipped build.
+
+- Prepared 0.5.0 with seven jars per loader through 26.4.1. Consolidated
+  1.20.5 through 1.21.8, removed superseded Fabric groups, retained the
+  26.x snapshot and added an independent runtime coverage regression test.
+
+- Preferred the existing NeoForge mirror for the plugin's Gson dependency
+  after repeated rate limits on the Gradle Plugin Portal redirect.
+
+- Restricted the CurseForge 26.x plan to the four available stable
+  labels after the upload catalog rejected the snapshot. Retained the
+  snapshot in the Modrinth plan and launcher matrix.
+
+- Selected the correct inventory render callback by graphics API and
+  linked the actual player permission method across the Level to ServerLevel
+  descriptor change. Retained checks on both halves of double chests.
+
+- Added a guarded two-store release planner with per-loader workers,
+  independent metadata and gameplay log checks, verified artifact recovery,
+  exact-byte store plans and bounded parallel push and PR builds. Tested
+  uploads, partial failures and dispatch guards offline.
+
+- Moved the original Fabric launcher entrypoints and shared move tests out
+  of shipped classes. Check the Fabric jar hash across each launch and
+  require screen or movement evidence on the matching side.
+
+- Added exact Fabric candidates, seven installed NeoForge candidate ranges,
+  dual legacy networking, a shared graphics adapter outside Minecraft's
+  module and a read-only mixed-loader candidate workflow. No new release
+  profiles enabled yet.
+
+- Share Quick Stack logic between Loom and an independent ModDevGradle 1.21.1 candidate. Add isolated inventory, transfer and reconnect tests. Fix the missing recipe-book target and hold the pressed widget across screen removal.
+
+- Add independent Modrinth and CurseForge checks with guarded updates, gallery resolution and offline request tests. Preserve existing page fields and the gallery workflow.
+
 - Replace redundant version and download footers in Modrinth descriptions with a GitHub issue link for missing versions and feature requests.
 
 - Updated the canonical Modrinth summary and opening copy; compatibility links are preserved.

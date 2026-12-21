@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "tempeststudios.quickstacknearby.installed.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["TitleScreenProbe"],
+  "injectors": { "defaultRequire": 1 }
+}

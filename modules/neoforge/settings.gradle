@@ -1,0 +1,15 @@
+pluginManagement {
+    repositories {
+        // ModDevGradle resolves Gson via the Plugin Portal's Maven Central redirect.
+        // Prefer the existing NeoForge mirror for this group on rate-limited workers.
+        maven {
+            name = 'NeoForgeGson'
+            url = 'https://maven.neoforged.net/releases'
+            content { includeGroup 'com.google.code.gson' }
+        }
+        gradlePluginPortal()
+        maven { url = 'https://maven.neoforged.net/releases' }
+    }
+}
+
+rootProject.name = 'quick-stack-nearby-neoforge'

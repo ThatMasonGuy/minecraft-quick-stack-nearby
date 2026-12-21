@@ -1,54 +1,45 @@
-# Quick Stack Design
+# Quick stack design
 
-Quick Stack Nearby should feel like Terraria's "quick stack to nearby chests":
-one player action moves matching items out of the player's carried inventory
-into nearby containers that already contain those item types.
+## Runtime contract
 
-## Runtime Contract
+The survival inventory button and the configurable B key use the same
+request. The client checks support before sending. The request carries
+per-slot rules. Only the server scans containers, checks access, matches
+items and performs moves. Singleplayer starts the same server logic in
+the integrated server. A client missing server support cannot change a
+remote container locally.
 
-- The client owns the button and request UX.
-- The server owns all item movement.
-- In singleplayer, a client install is enough because the integrated server runs
-  the common mod entrypoint.
-- On remote multiplayer, the button must only perform item movement when the
-  server side is installed and has acknowledged support.
-- If the server is missing, the client should not attempt local-only container
-  mutation.
+Fabric registers the common `quick-stack-nearby` mod and client callbacks
+under `src/fabric`. NeoForge uses `quickstacknearby` and side-specific
+registration under `modules/neoforge`. Both call `QuickStackService`
+and `QuickStackMoveEngine`. Keep the `quick-stack-nearby:quick_stack`
+payload ID, slot numbering and serialization compatible.
 
-## First Gameplay Slice
+## What the server verifies
 
-1. Client shows an unload button on appropriate player inventory screens.
-2. Client sends one unload request packet.
-3. Server scans a conservative nearby container radius.
-4. Server builds a set of item types already present in those containers.
-5. Server moves matching player inventory stacks into existing compatible
-   container stacks and empty container slots.
-6. Server shows a concise action-bar result.
+1. Read the configured radius. Defaults are eight horizontal and four
+   vertical blocks. Operators can inspect, change or reload it with `/qsn`.
+2. Scan loaded positions. Resolve both halves of a double chest once.
+   Check opening, validity and player interaction for each applicable
+   container and position. A larger scan radius does not bypass access
+   checks or force-load a chunk.
+3. Record the item types and components present in each target **before**
+   moving items. Sort by distance and consider only main inventory slots.
+4. Skip locked slots. Honor keep counts, compatible stack sizes and slot
+   insertion rules. Fill matching stacks before empty slots. Leave
+   unmatched items, hotbar, armor, offhand and carried shulker contents alone.
+5. Broadcast changes after a move and send the player feedback. A second
+   identical request after all eligible transfers should move zero.
 
-## Implemented In 1.21.11
+Right-click opens the local rules screen. A screen change can synchronously
+remove the inventory widget, so retain the pressed button through focus
+cleanup. Keep rule storage scoped to the world or server and account.
+Preserve the existing data paths in [the README](../README.md).
 
-- The button appears on the vanilla survival inventory screen.
-- The request packet is empty; all trust-sensitive work is server-side.
-- The server scans an 8-block horizontal and 4-block vertical radius.
-- Accessible block-entity containers with existing item stacks are eligible.
-- Main inventory slots are moved, excluding hotbar, armor, and offhand.
-- Containers accept only item/component matches that were already present in
-  that container before the move began.
-- The dedicated-server smoke test runs a deterministic mover self-test and
-  asserts 48 matching items move while non-matching items stay put.
+## Verification
 
-## Current Non-Goals
-
-- No config file or Mod Menu screen is defined yet.
-- No supported Minecraft profile has been promoted for publishing.
-- No carried shulker-box contents are unpacked.
-- No hotbar, armor, or offhand items are moved.
-
-## Open Questions
-
-- Whether "nearby chests" includes barrels, shulker boxes placed in-world,
-  hoppers, droppers, dispensers, or modded inventories in the first release.
-- Whether carried shulker boxes should be unpacked for matching items in the
-  first release or staged behind a later setting.
-- Whether the button should also appear on container screens.
-- Whether the 8x4x8 scan radius feels right in play.
+See [launcher checks](../gradle/smoke-tests.md) for injected client
+callbacks, the 48-item self-test, installed chest transfer and named-item
+isolation. The [connected test](../gradle/neoforge-porting.md) exercises
+actual screen callbacks, two requests, synchronized counts and persistence.
+Test companion-mod placement separately with the [slot guide](button-slot-api.md).

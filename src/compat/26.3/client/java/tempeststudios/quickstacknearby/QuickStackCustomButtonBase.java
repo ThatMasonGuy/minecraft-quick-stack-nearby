@@ -1,7 +1,6 @@
 package tempeststudios.quickstacknearby;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
@@ -38,10 +37,10 @@ abstract class QuickStackCustomButtonBase extends Button {
 
     @Override
     protected void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
-        paintButton(new GuiGraphics(extractor), mouseX, mouseY, partialTick);
+        paintButton(new QuickStackGraphics(extractor), mouseX, mouseY, partialTick);
     }
 
-    protected abstract void paintButton(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick);
+    protected abstract void paintButton(QuickStackGraphics guiGraphics, int mouseX, int mouseY, float partialTick);
 
     protected final void setButtonVisible(boolean buttonVisible) {
         this.visible = buttonVisible;

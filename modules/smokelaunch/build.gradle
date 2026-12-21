@@ -39,6 +39,10 @@ sourceSets {
 }
 
 dependencies {
+	if (smokeTestEnabled) {
+		def profile = rootProject.property('quickstacknearby_smoke_release_profile')
+		runtimeOnly files(rootProject.layout.buildDirectory.file("probes/${profile}/quick-stack-nearby-smoke.jar"))
+	}
 	minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
 	if (!rootProject.unobfuscated_minecraft) {
 		mappings loom.officialMojangMappings()
@@ -86,6 +90,8 @@ tasks.withType(JavaExec).configureEach {
 			args('nogui')
 		}
 		workingDir smokeWorkingDir
+		environment 'APPDATA', smokeWorkingDir.absolutePath
+		environment 'XDG_DATA_HOME', smokeWorkingDir.absolutePath
 		doFirst {
 			smokeWorkingDir.mkdirs()
 			if (serverLaunch) {
@@ -99,6 +105,7 @@ tasks.withType(JavaExec).configureEach {
 						'max-players=1',
 						'motd=Quick Stack Nearby Smoke Test',
 						'online-mode=false',
+						'server-ip=127.0.0.1',
 						'server-port=0',
 						'simulation-distance=2',
 						'spawn-protection=0',

@@ -1,7 +1,6 @@
 package tempeststudios.quickstacknearby;
 
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
 
 public final class QuickStackUi {
     public static final int ACCENT = 0xFFFF7A59;
@@ -37,11 +36,11 @@ public final class QuickStackUi {
     private QuickStackUi() {
     }
 
-    public static void scrim(GuiGraphics g, int width, int height) {
+    public static void scrim(QuickStackGraphics g, int width, int height) {
         g.fill(0, 0, width, height, SCRIM);
     }
 
-    public static void window(GuiGraphics g, int x, int y, int w, int h) {
+    public static void window(QuickStackGraphics g, int x, int y, int w, int h) {
         fillRound(g, x + 2, y + 4, w, h, SHADOW);
         fillRound(g, x + 1, y + 2, w, h, SHADOW);
         fillRound(g, x, y, w, h, WINDOW_BG);
@@ -52,17 +51,17 @@ public final class QuickStackUi {
         g.fill(x + 2, y + 3, x + w - 2, y + 4, mix(ACCENT, BORDER_DARK, 0.45f));
     }
 
-    public static void divider(GuiGraphics g, int x, int y, int w) {
+    public static void divider(QuickStackGraphics g, int x, int y, int w) {
         g.fill(x, y, x + w, y + 1, BORDER_DARK);
         g.fill(x, y + 1, x + w, y + 2, mix(WINDOW_BG, BORDER_HI, 0.5f));
     }
 
-    public static void inset(GuiGraphics g, int x, int y, int w, int h) {
+    public static void inset(QuickStackGraphics g, int x, int y, int w, int h) {
         fillRound(g, x, y, w, h, PANEL);
         insetBorder(g, x, y, w, h);
     }
 
-    public static void insetBorder(GuiGraphics g, int x, int y, int w, int h) {
+    public static void insetBorder(QuickStackGraphics g, int x, int y, int w, int h) {
         borderRound(g, x, y, w, h, BORDER_DARK);
         g.fill(x + 1, y + 1, x + w - 1, y + 2, 0xFF0B0D12);
         g.fill(x + 1, y + 1, x + 2, y + h - 1, 0xFF0B0D12);
@@ -70,7 +69,7 @@ public final class QuickStackUi {
         g.fill(x + w - 2, y + 1, x + w - 1, y + h - 1, mix(PANEL, BORDER_HI, 0.35f));
     }
 
-    public static void slot(GuiGraphics g, int x, int y, int size, boolean hovered, boolean selected) {
+    public static void slot(QuickStackGraphics g, int x, int y, int size, boolean hovered, boolean selected) {
         int face = selected ? mix(SLOT, ACCENT, 0.42f) : hovered ? SLOT_HOVER : SLOT;
         int x2 = x + size;
         int y2 = y + size;
@@ -87,13 +86,13 @@ public final class QuickStackUi {
         }
     }
 
-    public static void countBadge(GuiGraphics g, Font font, String text, int rightX, int bottomY, int color) {
+    public static void countBadge(QuickStackGraphics g, Font font, String text, int rightX, int bottomY, int color) {
         int tw = font.width(text);
         g.fill(rightX - tw - 2, bottomY - 9, rightX + 1, bottomY + 1, 0xD6000000);
         g.drawString(font, text, rightX - tw, bottomY - 8, color, false);
     }
 
-    public static int button(GuiGraphics g, int x, int y, int w, int h,
+    public static int button(QuickStackGraphics g, int x, int y, int w, int h,
                              boolean hovered, boolean enabled, boolean primary) {
         int x2 = x + w;
         int y2 = y + h;
@@ -116,7 +115,7 @@ public final class QuickStackUi {
         return hovered ? TEXT : TEXT_MUTED;
     }
 
-    public static void fillRound(GuiGraphics g, int x, int y, int w, int h, int color) {
+    public static void fillRound(QuickStackGraphics g, int x, int y, int w, int h, int color) {
         int x2 = x + w;
         int y2 = y + h;
         g.fill(x + 1, y, x2 - 1, y2, color);
@@ -124,7 +123,7 @@ public final class QuickStackUi {
         g.fill(x2 - 1, y + 1, x2, y2 - 1, color);
     }
 
-    public static void borderRound(GuiGraphics g, int x, int y, int w, int h, int color) {
+    public static void borderRound(QuickStackGraphics g, int x, int y, int w, int h, int color) {
         int x2 = x + w;
         int y2 = y + h;
         g.fill(x + 1, y, x2 - 1, y + 1, color);
@@ -133,7 +132,7 @@ public final class QuickStackUi {
         g.fill(x2 - 1, y + 1, x2, y2 - 1, color);
     }
 
-    private static void border(GuiGraphics g, int x, int y, int w, int h, int color) {
+    private static void border(QuickStackGraphics g, int x, int y, int w, int h, int color) {
         int x2 = x + w;
         int y2 = y + h;
         g.fill(x, y, x2, y + 1, color);

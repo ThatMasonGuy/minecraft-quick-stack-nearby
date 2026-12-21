@@ -1,7 +1,6 @@
 package tempeststudios.quickstacknearby;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
@@ -38,14 +37,14 @@ abstract class QuickStackCustomButtonBase extends Button {
 
     @Override
     protected void extractContents(GuiGraphicsExtractor extractor) {
-        paintButton(new GuiGraphics(extractor), extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
+        paintButton(new QuickStackGraphics(extractor), extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
     }
 
     protected final boolean isHoveredOrFocused() {
         return isHovered() || isFocused();
     }
 
-    protected abstract void paintButton(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick);
+    protected abstract void paintButton(QuickStackGraphics guiGraphics, int mouseX, int mouseY, float partialTick);
 
     protected final void setButtonVisible(boolean buttonVisible) {
         this.visible = buttonVisible;

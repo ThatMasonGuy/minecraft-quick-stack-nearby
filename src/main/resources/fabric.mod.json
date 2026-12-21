@@ -10,7 +10,7 @@
   "icon": "assets/quick-stack-nearby/icon.jpg",
   "environment": "*",
   "entrypoints": {
-    "main": ["tempeststudios.quickstacknearby.QuickStackNearby"],
+    "main": ["tempeststudios.quickstacknearby.QuickStackFabric"],
     "client": ["tempeststudios.quickstacknearby.QuickStackNearbyClient"]
   },
   "mixins": ["quick-stack-nearby.mixins.json"],

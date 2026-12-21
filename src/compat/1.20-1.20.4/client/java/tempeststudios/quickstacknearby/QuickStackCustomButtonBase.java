@@ -36,10 +36,10 @@ abstract class QuickStackCustomButtonBase extends Button {
 
     @Override
     public void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        paintButton(guiGraphics, mouseX, mouseY, partialTick);
+        paintButton(new QuickStackGraphics(guiGraphics), mouseX, mouseY, partialTick);
     }
 
-    protected abstract void paintButton(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick);
+    protected abstract void paintButton(QuickStackGraphics guiGraphics, int mouseX, int mouseY, float partialTick);
 
     protected final void setButtonVisible(boolean buttonVisible) {
         this.visible = buttonVisible;

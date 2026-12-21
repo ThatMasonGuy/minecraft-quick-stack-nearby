@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       smoke_profiles:
-        description: 'Optional comma-separated release profile filter'
+        description: 'Comma-separated profiles, including neoforge- ranges. Blank selects Fabric.'
         required: false
         type: string
         default: ''
@@ -19,13 +19,38 @@ on:
         type: string
         default: ''
 
+permissions:
+  contents: read
+
 jobs:
+  select:
+    runs-on: ubuntu-24.04
+    outputs:
+      include: ${{ steps.select.outputs.include }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: select
+        env:
+          PROFILES: ${{ inputs.smoke_profiles }}
+          GAMES: ${{ inputs.smoke_game_versions }}
+          INSTALLS: ${{ inputs.smoke_install_sets }}
+        run: |
+          jobs=$(python3 -B scripts/candidates.py)
+          echo "include=$jobs" >> "$GITHUB_OUTPUT"
+
   smoke:
+    needs: select
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select.outputs.include) }}
     runs-on: ubuntu-24.04
     env:
       SDL_VIDEO_FORCE_EGL: "1"
       LIBGL_ALWAYS_SOFTWARE: "1"
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - name: checkout repository
         uses: actions/checkout@v4
@@ -57,37 +82,41 @@ jobs:
         run: java -version
       - name: install virtual display
         run: sudo apt-get update && sudo apt-get install -y xvfb xauth flite1-dev libgl1-mesa-dri libglx-mesa0 libegl1 libegl-mesa0 mesa-vulkan-drivers vulkan-tools mesa-utils
-      - name: smoke validation
+      - name: Fabric packaged smoke
+        if: "!startsWith(matrix.profile, 'neoforge-')"
         env:
-          SMOKE_PROFILES: ${{ inputs.smoke_profiles }}
-          SMOKE_GAME_VERSIONS: ${{ inputs.smoke_game_versions }}
-          SMOKE_INSTALL_SETS: ${{ inputs.smoke_install_sets }}
+          PROFILE: ${{ matrix.profile }}
+          GAMES: ${{ matrix.games }}
+          INSTALLS: ${{ inputs.smoke_install_sets }}
         run: |
-          set -euo pipefail
-          if [ -n "$SMOKE_PROFILES" ] || [ -n "$SMOKE_GAME_VERSIONS" ] || [ -n "$SMOKE_INSTALL_SETS" ]; then
-            args=(smokeTestSelected -Pquickstacknearby_smoke_xvfb=true)
-            if [ -n "$SMOKE_PROFILES" ]; then
-              args+=("-Pquickstacknearby_smoke_profiles=$SMOKE_PROFILES" "-Pminecraft_version_profile=${SMOKE_PROFILES%%,*}")
-            fi
-            if [ -n "$SMOKE_GAME_VERSIONS" ]; then
-              args+=("-Pquickstacknearby_smoke_game_versions=$SMOKE_GAME_VERSIONS")
-            fi
-            if [ -n "$SMOKE_INSTALL_SETS" ]; then
-              args+=("-Pquickstacknearby_smoke_install_sets=$SMOKE_INSTALL_SETS")
-            fi
-          else
-            args=(smokeTestValidation -Pquickstacknearby_smoke_xvfb=true)
-          fi
-          ./gradlew "${args[@]}" --no-daemon --console=plain
+          ./gradlew smokeTestSelected -Pquickstacknearby_smoke_xvfb=true \
+            "-Pminecraft_version_profile=$PROFILE" "-Pquickstacknearby_smoke_profiles=$PROFILE" \
+            "-Pquickstacknearby_smoke_game_versions=${GAMES// /,}" "-Pquickstacknearby_smoke_install_sets=$INSTALLS" \
+            --no-daemon --console=plain
+          sha256sum build/release/*/*.jar
+      - name: NeoForge installed smoke
+        if: startsWith(matrix.profile, 'neoforge-')
+        env:
+          PROFILE: ${{ matrix.profile }}
+          GAMES: ${{ matrix.games }}
+        run: |
+          range=${PROFILE#neoforge-}
+          ./gradlew -p modules/neoforge build installedTestJar "-Pneo_profile=$range" --no-daemon --console=plain
+          read -ra games <<< "$GAMES"
+          python3 -B modules/neoforge/prepare.py --games "${games[@]}" --jobs 2
+          printf 'eula=true\n' > "$RUNNER_TEMP/eula.txt"
+          xvfb-run -a -s '-screen 0 1280x720x24' python3 -B modules/neoforge/smoke.py \
+            "$range" --games "${games[@]}" --jobs 2 --eula "$RUNNER_TEMP/eula.txt"
       - name: capture smoke artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Candidate Smoke Artifacts
+          name: candidate-${{ matrix.profile }}-${{ github.run_attempt }}
           path: |
             build/release/
             build/smoke-logs/
             build/smoke-mod-lists/
-            build/smoke-run/
-            build/reports/
-            modules/*/build/reports/
+            build/neo-matrix/smoke-*/report.json
+            build/neo-matrix/smoke-*/*/*/console.log
+            build/neo-matrix/installed/*/*.log
+            modules/neoforge/build/*/libs/*.jar
